@@ -149,7 +149,7 @@ Figure~\ref{fig:dose} and Table~\ref{tab:h4_ols} present the H4 dose-response re
 The pre-registered adapter-level primary test strongly supports H4 ($\hat b_{\text{human}} = -0.649$, $\text{SE}=0.121$, $t(7)=-5.38$, $p=0.0010$).
 Pooled B1 step-following declines from \textbf{89.4\%} (0\% human, mean logit 2.120) to \textbf{85.9\%} (25\%, 1.795), \textbf{82.9\%} (50\%, 1.571), \textbf{83.8\%} (75\%, 1.639), and \textbf{80.1\%} (100\%, 1.386).
 Because 75\% slightly exceeds 50\% on B1 (Seed 0: 85.3\% vs.\ 83.5\%; Seed 1: flat at 82.4\% vs.\ 82.3\%), we follow our pre-registered rule and drop ``monotonic,'' characterizing the curve as \textbf{dose-dependent erosion} with a mid-range plateau.
-(On the original all-planned metric, 5-level mean logits decrease strictly from 1.830 to 1.115, Spearman $\rho = -1.0$, $p = 0.00074$; \texttt{base\_prefill} was anchored on the H2 split at 85.9\% \texttt{follows} / 84.8\% accuracy and not re-run on the H4 holdout.)
+(On the original all-planned metric, 5-level mean logits decrease strictly from 1.830 to 1.115, Spearman $\rho = -1.0$, exact permutation $p = 0.017$ over the 5 levels; \texttt{base\_prefill} was anchored on the H2 split at 85.9\% \texttt{follows} / 84.8\% accuracy and not re-run on the H4 holdout.)
 
 \begin{table}[t]
 \centering
@@ -163,7 +163,7 @@ Because 75\% slightly exceeds 50\% on B1 (Seed 0: 85.3\% vs.\ 83.5\%; Seed 1: fl
 Sensitivity: Common 59 items (B1) & $-$0.677 & 0.156 & $-$4.34 & 0.0034 \\
 Secondary: Original all-planned & $-$0.659 & 0.116 & $-$5.69 & 0.0007 \\
 \midrule
-Post-hoc: \texttt{originally\_correct} (B1) & $-$0.452 & 0.189 & $-$2.40 & 0.0475 \\
+Post-hoc: \texttt{originally\_correct} (B1) & $-$0.452 & 0.188 & $-$2.40 & 0.0475 \\
 Post-hoc: Derailed after using edit & $+$1.336 & 0.261 & $+$5.12 & 0.0014 \\
 Post-hoc: Step bypass / revert & $+$0.291 & 0.281 & $+$1.04 & 0.3347 \\
 \bottomrule
@@ -179,9 +179,9 @@ Because our planner selects a perturbed value \texttt{new} disjoint from all que
 A post-hoc audit of all 2,274 B1 continuations (Figure~\ref{fig:dose}b, Table~\ref{tab:h4_ols}) separates true \textbf{step bypass} (reverting or never using \texttt{new}) from \textbf{continuation derailment} (explicitly plugging \texttt{new} into \texttt{Calc:} and failing downstream):
 \begin{enumerate}
     \setlength{\itemsep}{1.5pt}
-    \item \textbf{Derailment, not bypass, drives 80\% of the drop.} Across all five ratios, 94.2\%--96.8\% of B1 continuations causally consume \texttt{new}. Step bypass stays flat from 0\% to 100\% (3.2\% vs.\ 4.5\%, $p=0.335$), whereas downstream derailment \emph{after} using \texttt{new} rises $>4\times$ from 2.2\% (10/464) to 9.6\% (40/418; $\hat b_{\text{human}} = +1.336$, $p=0.0014$; on originally correct items: $p=0.0154$), including 8 cases at 100\% (vs.\ 0 at 0\%) where the model computes the exact target \texttt{expected} and then fails to emit \texttt{</think>}, overwriting it with extra steps. The same split appears on the sealed GSM8K test: Plain SFT's $-7.8$ pp B1 drop below \texttt{base\_prefill} reflects higher derailment after using \texttt{new} (8.8\% vs.\ 2.6\%) rather than bypass (6.6\% vs.\ 5.8\%).
-    \item \textbf{Format validity is matched; accuracy and stability favor \texttt{self}.} Format validity stays within 61.2\%--68.2\% across all 10 cells, while mean accuracy declines from 81.4\% (0\%) to 72.0\% (100\%) and full-trace truncation spikes at 100\% (85/1,000 vs.\ 10--23/1,000 at 0--75\%, with 57/85 in greedy repetition loops).
-    \item \textbf{Effect survives on originally correct items.} Restricting B1 to items solved correctly before intervention preserves both the overall slope ($\hat b_{\text{human}} = -0.452$, $p=0.0475$) and paired 0\% vs.\ 100\% gaps (Seed 0: 90.4\% vs.\ 80.8\%, $p=0.0018$; Seed 1: 91.5\% vs.\ 86.0\%, $p=0.0391$).
+    \item \textbf{Derailment, not bypass, drives 80\% of the drop.} Across all five ratios, 96.9\%--97.8\% of B1 continuations causally consume \texttt{new}. Step bypass stays flat from 0\% to 100\% (3.2\% vs.\ 4.5\%, $p=0.335$), whereas downstream derailment \emph{after} using \texttt{new} rises $>4\times$ from 2.2\% (10/464) to 9.6\% (40/418; $\hat b_{\text{human}} = +1.336$, $p=0.0014$; on originally correct items: $p=0.0154$), including 8 cases at 100\% (vs.\ 0 at 0\%) where the model computes the exact target \texttt{expected} and then fails to emit \texttt{</think>}, overwriting it with extra steps. The same split appears on the sealed GSM8K test: Plain SFT's $-7.8$ pp B1 drop below \texttt{base\_prefill} reflects higher derailment after using \texttt{new} (8.8\% vs.\ 2.6\%) rather than bypass (6.6\% vs.\ 5.8\%).
+    \item \textbf{Format validity is matched; accuracy and stability favor \texttt{self}.} Format validity stays within 61.2\%--68.2\% across all 10 cells, while mean accuracy declines from 81.4\% (0\%) to 72.0\% (100\%) and full-trace truncation spikes at 100\% (85/1,000 vs.\ 10--23/1,000 at 0--75\%, with 67/85 in greedy repetition loops).
+    \item \textbf{Effect survives on originally correct items.} Restricting B1 to items each adapter solved correctly before intervention preserves the overall slope ($\hat b_{\text{human}} = -0.452$, $p=0.0475$), and restricting the paired 0\% vs.\ 100\% test to B1 items both adapters solved preserves its gaps (Seed 0, $n=125$: 90.4\% vs.\ 80.8\%, $p=0.0018$; Seed 1, $n=129$: 91.5\% vs.\ 86.0\%, $p=0.0391$).
 \end{enumerate}
 
 \section{Discussion}

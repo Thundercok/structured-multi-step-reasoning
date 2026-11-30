@@ -47,3 +47,9 @@ Số 57 xuất hiện lần đầu ở commit `10d6d778` cùng bản nháp bài,
 
 Các số trong phần Related Work và Method (cỡ dữ liệu 229 dòng, 8/229 trace thiếu `Calc`), câu "8 cases at 100%"
 trong Diagnostics, và hình `fig_dose_response.pdf`.
+
+## Sau khi sửa bài (2026-12-01)
+
+Đã sửa `main.tex` theo các chỗ lệch trên: SE 0,189 → 0,188; "57/85" → "67/85"; 94,2–96,8% → 96,9–97,8%; p của
+Spearman 0,00074 → p hoán vị chính xác 0,017; câu về câu vốn đúng nay ghi rõ định nghĩa và n = 125, 129. `check_tables.py`
+đã đổi số "bài ghi" theo bản mới và tính p hoán vị chính xác. Kết quả: **338/338 khớp.**

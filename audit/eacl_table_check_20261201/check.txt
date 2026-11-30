@@ -3,10 +3,5 @@ Reproduction (fresh run vs committed file):
   identical  audit/gsm8k_sealed_test_20261111/results.json
   identical  audit/trace_source_seed1_20261119/results.json
 
-338 numbers checked: 333 ok, 5 mismatch, 0 no source
+338 numbers checked: 338 ok, 0 mismatch, 0 no source
 
-  MISMATCH   [Table 2] originally_correct B1 (post-hoc): SE: paper 0.189, fresh 0.188469
-  MISMATCH   [Text H4] original metric Spearman p: paper 0.00074, fresh 1.40427e-24
-  MISMATCH   [Text H4] truncated 100%: in repetition loops: paper 57, fresh 67
-  MISMATCH   [Text derailment] used-new rate min %: paper 94.2, fresh 96.89
-  MISMATCH   [Text derailment] used-new rate max %: paper 96.8, fresh 97.8448

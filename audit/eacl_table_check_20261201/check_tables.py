@@ -51,6 +51,23 @@ def check(section, label, paper, value):
     rows.append((section, label, paper, value, status))
 
 
+def exact_spearman_p(ys):
+    """Two-sided exact p: share of orderings of ys whose |rho| against rank 0..n-1 is at least the observed."""
+    from itertools import permutations
+
+    def rho(seq):
+        ranks = sorted(range(len(seq)), key=lambda i: seq[i])
+        r = [0] * len(seq)
+        for rank, i in enumerate(ranks):
+            r[i] = rank
+        n = len(seq)
+        return 1 - 6 * sum((i - r[i]) ** 2 for i in range(n)) / (n * (n * n - 1))
+
+    obs = abs(rho(ys))
+    perms = list(permutations(ys))
+    return sum(abs(rho(p)) >= obs - 1e-12 for p in perms) / len(perms)
+
+
 def pct(k, n):
     return 100.0 * k / n
 
@@ -127,7 +144,7 @@ ols("Common 59", dose["sensitivity_common_to_all_cells_adapter_level"], "-0.677"
 ols("Original all-planned", dose["secondary_original_metric_adapter_level"], "-0.659", "0.116", "-5.69", "0.0007")
 ols("Derailed (post-hoc)", dec["h4_adapter_ols_all_b1"]["derailed_after_using_new"], "+1.336", "0.261", "+5.12", "0.0014")
 ols("Bypass (post-hoc)", dec["h4_adapter_ols_all_b1"]["bypass_or_revert"], "+0.291", "0.281", "+1.04", "0.3347")
-ols("originally_correct B1 (post-hoc)", uns["originally_correct_b1_adapter_ols"], "-0.452", "0.189", "-2.40", "0.0475")
+ols("originally_correct B1 (post-hoc)", uns["originally_correct_b1_adapter_ols"], "-0.452", "0.188", "-2.40", "0.0475")
 
 # ---------------------------------------------------------------- 3. Numbers in the text
 
@@ -160,7 +177,9 @@ check(s, "original metric mean logit at 100%", "1.115",
       (orig_cells["s0_r100"]["logit"] + orig_cells["s1_r100"]["logit"]) / 2)
 sp = dose["descriptive_glmm_original_metric"]["spearman_ratio_means"]
 check(s, "original metric Spearman rho", "-1.0", sp["rho"])
-check(s, "original metric Spearman p", "0.00074", sp["p"])
+# Exact two-sided permutation p for Spearman over the 5 ratio means (scipy's t approximation is unusable at n=5).
+_means = [dose["descriptive_glmm_original_metric"]["pooled_by_ratio"][r]["rate"] for r in ("0", "25", "50", "75", "100")]
+check(s, "original metric Spearman exact p", "0.017", exact_spearman_p(_means))
 
 desc = dose["descriptive"]
 fmt = [desc[k]["format_valid"] for k in desc]
@@ -172,13 +191,13 @@ trn = {r: desc[f"s0_r{r}"]["truncated"] + desc[f"s1_r{r}"]["truncated"] for r in
 check(s, "truncated at 100% (of 1000)", "85", trn[100])
 check(s, "truncated min over 0-75%", "10", min(trn[r] for r in (0, 25, 50, 75)))
 check(s, "truncated max over 0-75%", "23", max(trn[r] for r in (0, 25, 50, 75)))
-check(s, "truncated 100%: in repetition loops", "57", uns["truncated_r100_repetition_loops"]["pooled"]["loop"])
+check(s, "truncated 100%: in repetition loops", "67", uns["truncated_r100_repetition_loops"]["pooled"]["loop"])
 
 s = "Text derailment"
 pool = dec["h4_pooled_by_ratio"]
 used = [100 * pool[r]["used_new_rate"] for r in pool]
-check(s, "used-new rate min %", "94.2", min(used))
-check(s, "used-new rate max %", "96.8", max(used))
+check(s, "used-new rate min %", "96.9", min(used))
+check(s, "used-new rate max %", "97.8", max(used))
 check(s, "bypass % at 0%", "3.2", 100 * pool["0"]["bypass_rate"])
 check(s, "bypass % at 100%", "4.5", 100 * pool["100"]["bypass_rate"])
 check(s, "derailed count at 0%", "10", pool["0"]["derailed_after_using_new"])
