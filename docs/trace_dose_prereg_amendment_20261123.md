@@ -1,7 +1,7 @@
 # Sửa đổi đăng ký trước H4 (2026-11-23)
 
 > **Trạng thái: CÓ HIỆU LỰC từ 2026-11-23**, theo yêu cầu của người làm đề tài, trước khi chạy `run_phase.sh analyze`.
-> Sửa đổi cho `docs/trace_dose_prereg.md` (commit `c437df0`). Bản nháp đầu: commit `5acf368`.
+> Sửa đổi cho `docs/trace_dose_prereg.md` (commit `c437df0`). Bản nháp đầu: commit `1623375`.
 
 ## 0. Ai đã thấy gì trước khi viết sửa đổi này
 
@@ -100,5 +100,5 @@ cáo tỉ lệ đủ điều kiện cho từng ô (prereg gốc đã yêu cầu 
 ## 4. Việc phải làm trước `analyze`
 
 1. ~~Chọn B1 hoặc B2~~ (đã chọn B1). ~~Đổi trạng thái thành "có hiệu lực"~~ (2026-11-23).
-2. ~~Thêm phép kiểm cấp adapter vào `analyze.py`, kèm test~~ (commit `d2404e6`).
+2. ~~Thêm phép kiểm cấp adapter vào `analyze.py`, kèm test~~ (commit `4beec87`).
 3. ~~Thêm một dòng trỏ tới file này ở đầu `docs/trace_dose_prereg.md`~~.

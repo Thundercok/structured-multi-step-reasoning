@@ -1,7 +1,7 @@
 # Handoff: Trace-Source Dose Response (`trace_dose_20261120`)
 
 **Updated:** 2026-11-27 00:12 +07
-**Preregistration commit (pushed before mixing/training/eval):** `c437df01` on `main` (amendment in effect: `d4dbcd80`, `docs/trace_dose_prereg_amendment_20261123.md`)
+**Preregistration commit (pushed before mixing/training/eval):** `c437df01` on `main` (amendment in effect: `d3de64dc`, `docs/trace_dose_prereg_amendment_20261123.md`)
 **Target Venues (Dual-Track):**
 - **NCKH** (Primary student research defense/paper: `docs/paper/nckh_structured_reasoning.tex`)
 - **EACL 2027 Student Research Workshop (SRW)** — Direct submission deadline: **2026-12-15** (AoE safe; Notification: **2027-01-05**, Camera-ready: **2027-01-19**)
@@ -30,7 +30,7 @@
   - `100%` = existing `adapters/trace_human_200_s{0,1}`
   - `25/50/75%` = newly trained `adapters/trace_mix{25,50,75}_200_s{0,1}` (all 6 trained & saved on 2026-11-20).
 - **Clean held-out evaluation set:** First 500 questions of `data/gsm_plus_v1/holdout_819.jsonl` (sha256 `d079e99a...`, 0 overlap with H3's 500 questions, never evaluated on any `trace_*` adapter).
-- **Primary test (H4) — AMENDED 2026-11-23, before analysis** (`docs/trace_dose_prereg_amendment_20261123.md`, commits `5acf368`, `d2404e6`, `d4dbcd8`):
+- **Primary test (H4) — AMENDED 2026-11-23, before analysis** (`docs/trace_dose_prereg_amendment_20261123.md`, commits `1623375`, `4beec87`, `d3de64d`):
   - **Why:** the registered question-only GLMM LRT treats ~5,000 rows as independent although there are only 10 training runs. In simulation (`audit/trace_dose_20261120/amendment_20261123/`) it rejects 0.11 / 0.26 / 0.43 under the null when each adapter has its own logit offset τ = 0.1 / 0.2 / 0.3.
   - **Primary now:** `adapter_level_test` in `analyze.py` — one logit per (seed, ratio) adapter, OLS on human fraction + seed, two-sided t-test, 7 df, α = 0.05 (size 0.03–0.04 in the same simulation).
   - **Primary metric (B1, chosen by the student):** `follows` among planned interventions whose `expected` is known. Flagged original traces (`expected = None`: wrong `Calc`, or answer not from the last `Calc`) cannot reach `follows`; their rate is reported per cell as a trace-quality metric.

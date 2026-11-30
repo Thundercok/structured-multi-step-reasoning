@@ -1,7 +1,7 @@
 # Kết quả thí nghiệm H4: Liều lượng vết người (`trace_dose_20261120`)
 
 **Ngày hoàn tất đo & phân tích:** 2026-11-25 (`audit/trace_dose_20261120/results.json`)
-**Tiền đăng ký:** `docs/trace_dose_prereg.md` (commit `c437df01`) và bản sửa đổi có hiệu lực `docs/trace_dose_prereg_amendment_20261123.md` (commit `d4dbcd80`, ban hành trước khi chạy `analyze`).
+**Tiền đăng ký:** `docs/trace_dose_prereg.md` (commit `c437df01`) và bản sửa đổi có hiệu lực `docs/trace_dose_prereg_amendment_20261123.md` (commit `d3de64dc`, ban hành trước khi chạy `analyze`).
 **Tập đo:** 500 câu đầu của `data/gsm_plus_v1/holdout_819.jsonl` (0 câu giao với 500 câu H3).
 **Dữ liệu huấn luyện:** 5 tập lồng nhau 229 câu (`0 / 25 / 50 / 75 / 100%` vết người = `0 / 57 / 114 / 172 / 229` dòng; `check.json`: 0 lỗi, 0 sai định dạng, 0 dòng > 512 token, độ dài trung bình 209,4–210,2 token).
 

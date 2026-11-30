@@ -41,7 +41,7 @@ và giữ cách khớp. Việc này chứng minh số có nguồn, không chứn
 Các cách đọc gần khác cho số khác hẳn, nên bài cần ghi rõ định nghĩa. Ví dụ seed 0, chỉ lọc vốn đúng: 90,7% / 78,3%,
 p = 0,0001; lọc vốn đúng ở một trong hai adapter: 89,8% / 80,5%. Với số 57: chỉ dùng nửa "dòng lặp ≥ 5 lần" của luật cho
 51, chỉ dùng nửa "đoạn lặp ≥ 3 lần" cho 58. Không cách nào cho 57, và tôi dừng ở đó thay vì đi tìm luật cho ra 57.
-Số 57 xuất hiện lần đầu ở commit `10d6d778` cùng bản nháp bài, không kèm script.
+Số 57 xuất hiện lần đầu ở commit `1baa3cf8` cùng bản nháp bài, không kèm script.
 
 ## Kiểm thêm: Diagnostics, Limitations, Method, hình (2026-12-01)
 
