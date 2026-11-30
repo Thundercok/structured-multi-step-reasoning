@@ -87,6 +87,7 @@ ts0 = load("trace_source_s0.json")
 ts1 = load("trace_source_s1.json")
 dose = load("trace_dose.json")
 dec = load("decomposition.json")
+uns = load("unsourced.json")  # post-hoc, see unsourced.py
 
 
 def paired(label, d, n, fx, fy, delta, p):
@@ -126,8 +127,7 @@ ols("Common 59", dose["sensitivity_common_to_all_cells_adapter_level"], "-0.677"
 ols("Original all-planned", dose["secondary_original_metric_adapter_level"], "-0.659", "0.116", "-5.69", "0.0007")
 ols("Derailed (post-hoc)", dec["h4_adapter_ols_all_b1"]["derailed_after_using_new"], "+1.336", "0.261", "+5.12", "0.0014")
 ols("Bypass (post-hoc)", dec["h4_adapter_ols_all_b1"]["bypass_or_revert"], "+0.291", "0.281", "+1.04", "0.3347")
-for name, paper in (("b", "-0.452"), ("SE", "0.189"), ("t", "-2.40"), ("p", "0.0475")):
-    check("Table 2", f"originally_correct B1: {name}", paper, None)
+ols("originally_correct B1 (post-hoc)", uns["originally_correct_b1_adapter_ols"], "-0.452", "0.189", "-2.40", "0.0475")
 
 # ---------------------------------------------------------------- 3. Numbers in the text
 
@@ -172,7 +172,7 @@ trn = {r: desc[f"s0_r{r}"]["truncated"] + desc[f"s1_r{r}"]["truncated"] for r in
 check(s, "truncated at 100% (of 1000)", "85", trn[100])
 check(s, "truncated min over 0-75%", "10", min(trn[r] for r in (0, 25, 50, 75)))
 check(s, "truncated max over 0-75%", "23", max(trn[r] for r in (0, 25, 50, 75)))
-check(s, "truncated 100%: in repetition loops", "57", None)
+check(s, "truncated 100%: in repetition loops", "57", uns["truncated_r100_repetition_loops"]["pooled"]["loop"])
 
 s = "Text derailment"
 pool = dec["h4_pooled_by_ratio"]
@@ -196,9 +196,11 @@ for model, der, byp in (("plain", "8.8", "6.6"), ("base_prefill", "2.6", "5.8"))
     check(s, f"sealed {model} bypass %", byp, pct(m["buckets"]["bypass_or_revert"], m["n_b1"]))
 b1 = {k: pct(sb[k]["buckets"]["follows_exact"], sb[k]["n_b1"]) for k in ("plain", "base_prefill")}
 check(s, "sealed Plain minus base B1 pp", "-7.8", b1["plain"] - b1["base_prefill"])
-for name, paper in (("s0 0% vs 100% %", "90.4 / 80.8"), ("s0 p", "0.0018"),
-                    ("s1 0% vs 100% %", "91.5 / 86.0"), ("s1 p", "0.0391")):
-    check(s, f"originally-correct paired {name}", paper, None)
+for seed, fx, fy, p in ((0, "90.4", "80.8", "0.0018"), (1, "91.5", "86.0", "0.0391")):
+    d = uns["originally_correct_b1_paired"][f"seed{seed}_r0_vs_r100"]
+    check(s, f"originally-correct paired s{seed} 0% %", fx, pct(d["x"], d["n"]))
+    check(s, f"originally-correct paired s{seed} 100% %", fy, pct(d["y"], d["n"]))
+    check(s, f"originally-correct paired s{seed} p", p, d["p"])
 
 # ---------------------------------------------------------------- 4. Appendix: 10-cell table
 

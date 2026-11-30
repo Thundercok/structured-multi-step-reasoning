@@ -1,0 +1,119 @@
+{
+  "status": "post-hoc; definitions chosen after seeing the paper's numbers (2026-12-01)",
+  "originally_correct_b1_adapter_ols": {
+    "n_cells": 10,
+    "df": 7,
+    "b_human": -0.452324,
+    "b_seed": -0.021985,
+    "se_human": 0.188469,
+    "t": -2.399992,
+    "p": 0.04746671274490039,
+    "cells": {
+      "s0_r0": {
+        "n": 208,
+        "follows": 187,
+        "logit": 2.165726
+      },
+      "s0_r25": {
+        "n": 214,
+        "follows": 189,
+        "logit": 2.005711
+      },
+      "s0_r50": {
+        "n": 216,
+        "follows": 181,
+        "logit": 1.631723
+      },
+      "s0_r75": {
+        "n": 188,
+        "follows": 167,
+        "logit": 2.05293
+      },
+      "s0_r100": {
+        "n": 174,
+        "follows": 142,
+        "logit": 1.478102
+      },
+      "s1_r0": {
+        "n": 203,
+        "follows": 184,
+        "logit": 2.247235
+      },
+      "s1_r25": {
+        "n": 208,
+        "follows": 178,
+        "logit": 1.766862
+      },
+      "s1_r50": {
+        "n": 212,
+        "follows": 178,
+        "logit": 1.643629
+      },
+      "s1_r75": {
+        "n": 188,
+        "follows": 162,
+        "logit": 1.813533
+      },
+      "s1_r100": {
+        "n": 192,
+        "follows": 164,
+        "logit": 1.753006
+      }
+    },
+    "level_mean_logit": {
+      "0": 2.20648,
+      "25": 1.886286,
+      "50": 1.637676,
+      "75": 1.933232,
+      "100": 1.615554
+    }
+  },
+  "originally_correct_b1_paired": {
+    "seed0_r0_vs_r100": {
+      "n": 125,
+      "x": 113,
+      "y": 101,
+      "only_x": 13,
+      "only_y": 1,
+      "p": 0.0018310546875,
+      "diff": 0.096,
+      "ci95": [
+        0.03979747312255614,
+        0.15220252687744387
+      ]
+    },
+    "seed1_r0_vs_r100": {
+      "n": 129,
+      "x": 118,
+      "y": 111,
+      "only_x": 8,
+      "only_y": 1,
+      "p": 0.0390625,
+      "diff": 0.05426356589147287,
+      "ci95": [
+        0.009655240584405145,
+        0.09887189119854059
+      ]
+    }
+  },
+  "truncated_r100_repetition_loops": {
+    "seed0": {
+      "truncated": 35,
+      "loop": 23,
+      "line_rep_only_rule": 12,
+      "slice_rep_only_rule": 16
+    },
+    "seed1": {
+      "truncated": 50,
+      "loop": 44,
+      "line_rep_only_rule": 39,
+      "slice_rep_only_rule": 42
+    },
+    "pooled": {
+      "truncated": 85,
+      "loop": 67,
+      "line_rep_only_rule": 51,
+      "slice_rep_only_rule": 58
+    }
+  }
+}

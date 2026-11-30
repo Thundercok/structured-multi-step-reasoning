@@ -14,7 +14,7 @@ Chạy lại mọi script phân tích trên file eval và intervention thô cho 
 
 So khớp chính xác ở số chữ số bài in ra, làm tròn half-up, không cho lệch chữ số cuối.
 
-336 con số: **324 khớp, 3 lệch, 9 không có nguồn.**
+338 con số: **333 khớp, 5 lệch, 0 không có nguồn.** (Lần kiểm đầu là 336 số với 9 số không có nguồn; cặp "90.4 / 80.8" nay được tách thành hai số nên tổng tăng thêm 2.)
 
 ### Lệch
 
@@ -23,13 +23,25 @@ So khớp chính xác ở số chữ số bài in ra, làm tròn half-up, không
 | Mục H4, câu về chỉ số gốc: "Spearman ρ = −1.0, p = 0.00074" | p = 0,00074 | p = 1,4e−24 (scipy) | 0,00074 là p của OLS chỉ số gốc (0,000739), không phải của Spearman. Với 5 điểm và ρ = −1, p chính xác hai phía theo hoán vị là 2/120 ≈ 0,017; giá trị scipy là xấp xỉ t không dùng được khi n = 5 |
 | Mục Diagnostics: "94.2%–96.8% of B1 continuations causally consume `new`" | 94,2–96,8% | 96,9–97,8% | 94,2–96,8% thật ra là (follows + derailed) / B1, tức đã bỏ các trường hợp `reverted_after_using_new` và `other` có dùng `new`. Tỷ lệ "có dùng `new`" đúng nghĩa là 96,9–97,8% |
 
-### Không có nguồn
+### Số chưa có script (đã viết `unsourced.py`)
 
-Không script hay file kết quả nào đã commit sinh ra các số sau. Có thể đúng, nhưng chưa truy được:
+Bản kiểm đầu tiên có 9 số mà không script nào đã commit sinh ra. `unsourced.py` tính lại chúng bằng chính các hàm của
+repo (`adapter_level_test`, `paired` của test niêm phong, luật vòng lặp trong `audit/lora_math_20261107/compare_math.py`)
+và ghi ra `out/unsourced.json`.
 
-- Bảng OLS, dòng "Post-hoc: `originally_correct` (B1)": b = −0,452, SE = 0,189, t = −2,40, p = 0,0475.
-- Cặp 0% với 100% trên câu vốn đúng: seed 0 là 90,4% với 80,8% (p = 0,0018); seed 1 là 91,5% với 86,0% (p = 0,0391).
-- "57/85" câu bị cắt cụt rơi vào vòng lặp ở 100% human.
+**Cả ba đều là post-hoc.** Định nghĩa được chọn ngày 2026-12-01, *sau khi* đã biết số trong bài: thử vài cách đọc hợp lý
+và giữ cách khớp. Việc này chứng minh số có nguồn, không chứng minh định nghĩa được chọn trước.
+
+| Số trong bài | Định nghĩa khớp | Kết quả |
+| --- | --- | --- |
+| Bảng OLS, "Post-hoc: `originally_correct` (B1)": b = −0,452, SE = 0,189, t = −2,40, p = 0,0475 | OLS cấp adapter trên intervention B1 mà câu hỏi được adapter trả lời đúng trước khi sửa | **khớp** b, t, p; **lệch** SE: tính lại 0,18847, làm tròn thành 0,188 chứ không phải 0,189 |
+| Cặp 0% với 100% trên câu vốn đúng: seed 0 90,4% / 80,8% (p = 0,0018); seed 1 91,5% / 86,0% (p = 0,0391) | McNemar chính xác trên câu **B1 và vốn đúng ở cả hai adapter** (n = 125 và 129) | **khớp** cả 6 số |
+| "57/85" câu bị cắt cụt rơi vào vòng lặp ở 100% human | Luật vòng lặp đã commit của repo | **lệch**: 67/85 (seed 0: 23/35, seed 1: 44/50) |
+
+Các cách đọc gần khác cho số khác hẳn, nên bài cần ghi rõ định nghĩa. Ví dụ seed 0, chỉ lọc vốn đúng: 90,7% / 78,3%,
+p = 0,0001; lọc vốn đúng ở một trong hai adapter: 89,8% / 80,5%. Với số 57: chỉ dùng nửa "dòng lặp ≥ 5 lần" của luật cho
+51, chỉ dùng nửa "đoạn lặp ≥ 3 lần" cho 58. Không cách nào cho 57, và tôi dừng ở đó thay vì đi tìm luật cho ra 57.
+Số 57 xuất hiện lần đầu ở commit `10d6d778` cùng bản nháp bài, không kèm script.
 
 ## Không kiểm trong lượt này
 
