@@ -1,0 +1,19 @@
+Reproduction (fresh run vs committed file):
+  identical  audit/gsm8k_sealed_test_20261111/results_primary.json
+  identical  audit/gsm8k_sealed_test_20261111/results.json
+  identical  audit/trace_source_seed1_20261119/results.json
+
+336 numbers checked: 324 ok, 3 mismatch, 9 no source
+
+  NO SOURCE  [Table 2] originally_correct B1: b: paper -0.452, fresh -
+  NO SOURCE  [Table 2] originally_correct B1: SE: paper 0.189, fresh -
+  NO SOURCE  [Table 2] originally_correct B1: t: paper -2.40, fresh -
+  NO SOURCE  [Table 2] originally_correct B1: p: paper 0.0475, fresh -
+  MISMATCH   [Text H4] original metric Spearman p: paper 0.00074, fresh 1.40427e-24
+  NO SOURCE  [Text H4] truncated 100%: in repetition loops: paper 57, fresh -
+  MISMATCH   [Text derailment] used-new rate min %: paper 94.2, fresh 96.89
+  MISMATCH   [Text derailment] used-new rate max %: paper 96.8, fresh 97.8448
+  NO SOURCE  [Text derailment] originally-correct paired s0 0% vs 100% %: paper 90.4 / 80.8, fresh -
+  NO SOURCE  [Text derailment] originally-correct paired s0 p: paper 0.0018, fresh -
+  NO SOURCE  [Text derailment] originally-correct paired s1 0% vs 100% %: paper 91.5 / 86.0, fresh -
+  NO SOURCE  [Text derailment] originally-correct paired s1 p: paper 0.0391, fresh -
