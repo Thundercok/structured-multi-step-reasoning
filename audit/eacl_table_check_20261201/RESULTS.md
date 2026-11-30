@@ -43,10 +43,25 @@ p = 0,0001; lọc vốn đúng ở một trong hai adapter: 89,8% / 80,5%. Với
 51, chỉ dùng nửa "đoạn lặp ≥ 3 lần" cho 58. Không cách nào cho 57, và tôi dừng ở đó thay vì đi tìm luật cho ra 57.
 Số 57 xuất hiện lần đầu ở commit `10d6d778` cùng bản nháp bài, không kèm script.
 
-## Không kiểm trong lượt này
+## Kiểm thêm: Diagnostics, Limitations, Method, hình (2026-12-01)
 
-Các số trong phần Related Work và Method (cỡ dữ liệu 229 dòng, 8/229 trace thiếu `Calc`), câu "8 cases at 100%"
-trong Diagnostics, và hình `fig_dose_response.pdf`.
+`unsourced.py` mục 4–5 tính thêm, `check_tables.py` đối chiếu. Sau khi sửa abstract ("94%–97%" → "97%–98%", cùng lỗi
+với mục Diagnostics): **367/367 khớp** (gồm cả số 10/37 thêm sau).
+
+- "80% of the drop": tăng derailed 7,4 điểm / giảm `follows` 9,3 điểm = 79,8%. Khớp.
+- "8 cases at 100% (vs. 0 at 0%)": submode `hit_expected_overstepped` = 8 và 0. Khớp.
+- 8/229 trace human có đáp án không lấy từ `Calc` cuối, 0/229 self, McNemar p = 0,0078; theo tỷ lệ 0/1/3/3/8; dòng có
+  `Step` thiếu `Calc`: 28 với 8. Đều khớp. Script gốc chỉ nằm trong scratch, nay đã có trong repo.
+- 229 dòng, 0 sai format, 0 dòng > 512 token, trung bình 209,4 với 210,2 token: khớp `audit/trace_source_20261117/check.json`.
+- Hình `fig_dose_response.pdf`: `make_figures.py` chỉ đọc `results.json` và `decomposition.json`, hai file đã tái tạo
+  chính xác, và đúng các trường mà bảng dùng. Chưa xem ảnh bằng mắt.
+
+### Cần sinh viên quyết định: câu "0/37"
+
+Bài viết: "0/37 `other` continuations at 100% human omit `Calc:`", dùng để nói confound 8/229 không lộ ra lúc test.
+Đúng theo nghĩa đen: 0/37 continuation không có dòng `Calc:` nào. Nhưng đo **đúng thước đo của confound** (đáp án
+không lấy từ `Calc` cuối) thì là **10/37**. Tức là dạng lỗi mà 8 dòng huấn luyện dạy lại có xuất hiện ở 27% continuation
+`other`. Câu hiện tại làm confound có vẻ nhẹ hơn thực tế. Sinh viên chọn ghi cả hai số: bài nay viết 0/37 không có `Calc:` nào, nhưng 10/37 có đáp án không lấy từ `Calc` cuối.
 
 ## Sau khi sửa bài (2026-12-01)
 

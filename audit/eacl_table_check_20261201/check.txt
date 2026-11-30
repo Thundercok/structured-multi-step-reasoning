@@ -3,5 +3,5 @@ Reproduction (fresh run vs committed file):
   identical  audit/gsm8k_sealed_test_20261111/results.json
   identical  audit/trace_source_seed1_20261119/results.json
 
-338 numbers checked: 338 ok, 0 mismatch, 0 no source
+367 numbers checked: 367 ok, 0 mismatch, 0 no source
 

@@ -18,6 +18,7 @@ Usage: .venv/bin/python audit/eacl_table_check_20261201/unsourced.py   (from the
 from collections import Counter
 import importlib.util
 import json
+from math import comb
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -82,11 +83,73 @@ for s in (0, 1):
                          "slice_rep_only_rule": sum(f[2] for f in flags)}
 loops["pooled"] = {k: loops["seed0"][k] + loops["seed1"][k] for k in loops["seed0"]}
 
+# 4. Limitations: human training rows whose answer does not come from the last Calc line
+#    (the paper's "8/229"), and the same measure on the 37 `other` continuations at 100% human.
+import sys  # noqa: E402
+
+sys.path.insert(0, str(ROOT))
+from structured_llm.trace import check as trace_check, parse  # noqa: E402
+
+
+def train_rows(path):
+    out = []
+    for line in path.open():
+        text = json.loads(line)["text"]
+        question = text.split("<|im_start|>user\n")[1].split("<|im_end|>")[0]
+        answer = text.split("<|im_start|>assistant\n")[1].split("<|im_end|>")[0]
+        out.append((question, answer))
+    return out
+
+
+def decoupled(row):
+    return not trace_check(row[1], row[0])["answer_from_last_calc"]
+
+
+def calcless_step(row):
+    return any(not step.calcs for step in parse(row[1]).steps)
+
+
+src = ROOT / "audit/trace_source_20261117/data"
+human, self_ = train_rows(src / "human/train.jsonl"), train_rows(src / "self/train.jsonl")
+dh, ds = [decoupled(r) for r in human], [decoupled(r) for r in self_]
+only_h = sum(h and not s for h, s in zip(dh, ds))
+only_s = sum(s and not h for h, s in zip(dh, ds))
+by_ratio = {"0": 0, "100": sum(dh)}
+for pct in (25, 50, 75):
+    by_ratio[str(pct)] = sum(map(decoupled, train_rows(DOSE / f"data/mix{pct}/train.jsonl")))
+other = [rec for s in (0, 1) for rec in cells[(s, 100)].values() if rec["outcome"] == "other"]
+training_confound = {
+    "human_decoupled": sum(dh), "self_decoupled": sum(ds),
+    "mcnemar_exact_p": min(1.0, 2 * sum(comb(only_h + only_s, k) for k in range(min(only_h, only_s) + 1))
+                           / 2 ** (only_h + only_s)),
+    "decoupled_by_ratio": by_ratio,
+    "rows_with_calcless_step": {"human": sum(map(calcless_step, human)), "self": sum(map(calcless_step, self_))},
+    "other_r100": {
+        "n": len(other),
+        "no_calc_line_in_continuation": sum("Calc:" not in r["continuation"].split("</think>")[0] for r in other),
+        "answer_not_from_last_calc": sum(
+            not trace_check(r["prefix"] + r["continuation"], "")["answer_from_last_calc"] for r in other),
+    },
+}
+
+# 5. Diagnostics: share of the B1 follows drop explained by derailment, and the
+#    "computes expected then oversteps" cases (from the committed decomposition).
+pool = json.loads((DOSE / "decomposition.json").read_text())["h4_pooled_by_ratio"]
+fol = {r: pool[r]["follows_exact"] / pool[r]["n_b1"] for r in ("0", "100")}
+diagnostics = {
+    "follows_drop_pp": 100 * (fol["0"] - fol["100"]),
+    "derailed_rise_pp": 100 * (pool["100"]["derailed_rate"] - pool["0"]["derailed_rate"]),
+    "hit_expected_overstepped": {r: pool[r]["submodes"].get("hit_expected_overstepped", 0) for r in pool},
+}
+diagnostics["derailed_share_of_drop_pct"] = 100 * diagnostics["derailed_rise_pp"] / diagnostics["follows_drop_pp"]
+
 result = {
     "status": "post-hoc; definitions chosen after seeing the paper's numbers (2026-12-01)",
     "originally_correct_b1_adapter_ols": ols,
     "originally_correct_b1_paired": paired,
     "truncated_r100_repetition_loops": loops,
+    "training_confound": training_confound,
+    "diagnostics": diagnostics,
 }
 OUT.parent.mkdir(exist_ok=True)
 OUT.write_text(json.dumps(result, indent=2, default=float) + "\n")

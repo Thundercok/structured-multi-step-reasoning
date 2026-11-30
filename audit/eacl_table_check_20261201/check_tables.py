@@ -221,6 +221,34 @@ for seed, fx, fy, p in ((0, "90.4", "80.8", "0.0018"), (1, "91.5", "86.0", "0.03
     check(s, f"originally-correct paired s{seed} 100% %", fy, pct(d["y"], d["n"]))
     check(s, f"originally-correct paired s{seed} p", p, d["p"])
 
+s = "Text diagnostics/limitations"
+dg, tc = uns["diagnostics"], uns["training_confound"]
+check(s, "abstract used-new min %", "97", min(used))  # abstract rounds the range to whole percent
+check(s, "abstract used-new max %", "98", max(used))
+check(s, "follows drop 0% -> 100% pp", "9.3", dg["follows_drop_pp"])
+check(s, "derailed rise pp", "7.4", dg["derailed_rise_pp"])
+check(s, "derailment share of drop %", "80", dg["derailed_share_of_drop_pct"])
+check(s, "hit expected then overstep at 100%", "8", dg["hit_expected_overstepped"]["100"])
+check(s, "hit expected then overstep at 0%", "0", dg["hit_expected_overstepped"]["0"])
+check(s, "human train rows, answer not from last Calc", "8", tc["human_decoupled"])
+check(s, "self train rows, answer not from last Calc", "0", tc["self_decoupled"])
+check(s, "decoupled McNemar p", "0.0078", tc["mcnemar_exact_p"])
+for r, paper in (("0", "0"), ("25", "1"), ("50", "3"), ("75", "3"), ("100", "8")):
+    check(s, f"decoupled rows at {r}%", paper, tc["decoupled_by_ratio"][r])
+check(s, "rows with a Calc-less Step, human", "28", tc["rows_with_calcless_step"]["human"])
+check(s, "rows with a Calc-less Step, self", "8", tc["rows_with_calcless_step"]["self"])
+check(s, "other continuations at 100%", "37", tc["other_r100"]["n"])
+check(s, "other continuations with no Calc line", "0", tc["other_r100"]["no_calc_line_in_continuation"])
+check(s, "other continuations, answer not from last Calc", "10", tc["other_r100"]["answer_not_from_last_calc"])
+check(s, "training rows after dropping decoupled", "221", 229 - tc["human_decoupled"])
+ts_chk = json.loads((HERE.parents[0] / "trace_source_20261117/check.json").read_text())
+for src in ("self", "human"):
+    check(s, f"H3 {src} rows", "229", ts_chk["rows"][src])
+    check(s, f"H3 {src} off-format", "0", ts_chk[src]["off_format"])
+    check(s, f"H3 {src} over 512 tokens", "0", ts_chk[src]["over_512"])
+check(s, "H3 self mean tokens", "209.4", ts_chk["self"]["tokens_mean"])
+check(s, "H3 human mean tokens", "210.2", ts_chk["human"]["tokens_mean"])
+
 # ---------------------------------------------------------------- 4. Appendix: 10-cell table
 
 APPENDIX = {  # Fmt, Acc, Acc%, lo, hi, Trn, Pln, Flg, B1%, All%, fol, rnd, app, rev, oth, mov, noa, Byp, Der

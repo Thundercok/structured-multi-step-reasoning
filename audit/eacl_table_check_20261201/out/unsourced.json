@@ -115,5 +115,38 @@
       "line_rep_only_rule": 51,
       "slice_rep_only_rule": 58
     }
+  },
+  "training_confound": {
+    "human_decoupled": 8,
+    "self_decoupled": 0,
+    "mcnemar_exact_p": 0.0078125,
+    "decoupled_by_ratio": {
+      "0": 0,
+      "100": 8,
+      "25": 1,
+      "50": 3,
+      "75": 3
+    },
+    "rows_with_calcless_step": {
+      "human": 28,
+      "self": 8
+    },
+    "other_r100": {
+      "n": 37,
+      "no_calc_line_in_continuation": 0,
+      "answer_not_from_last_calc": 10
+    }
+  },
+  "diagnostics": {
+    "follows_drop_pp": 9.296114502557328,
+    "derailed_rise_pp": 7.4142,
+    "hit_expected_overstepped": {
+      "0": 0,
+      "25": 1,
+      "50": 2,
+      "75": 2,
+      "100": 8
+    },
+    "derailed_share_of_drop_pct": 79.75590229617309
   }
 }
