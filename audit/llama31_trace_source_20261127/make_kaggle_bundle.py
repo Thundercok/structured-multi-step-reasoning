@@ -34,16 +34,25 @@ def build_zip(out_zip: Path | None = None) -> Path:
 
         pkg_dst = stage / "structured_llm"
         pkg_dst.mkdir(parents=True, exist_ok=True)
-        for mod_name in ("__init__.py", "trace.py", "gsm8k.py", "counterfactual.py", "evaluate.py", "intervene.py", "pal.py"):
+        for mod_name in (
+            "__init__.py", "analyze.py", "counterfactual.py", "evaluate.py",
+            "gsm8k.py", "intervene.py", "math_check.py", "math_convert.py",
+            "math_data.py", "pal.py", "self_traces.py", "trace.py", "trace_mix.py",
+        ):
             shutil.copy2(ROOT / "structured_llm" / mod_name, pkg_dst / mod_name)
 
         runner_dst = stage / "audit" / "llama31_trace_source_20261127"
         runner_dst.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(ROOT / "audit" / "llama31_trace_source_20261127" / "hf_runner.py", runner_dst / "hf_runner.py")
+        for rname in ("hf_runner.py", "tpu_runner.py"):
+            shutil.copy2(ROOT / "audit" / "llama31_trace_source_20261127" / rname, runner_dst / rname)
 
         docs_dst = stage / "docs"
         docs_dst.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(ROOT / "docs" / "llama31_trace_source_prereg.md", docs_dst / "llama31_trace_source_prereg.md")
+        for dname in ("llama31_trace_source_prereg.md", "llama31_trace_source_prereg_amendment_20261127.md"):
+            shutil.copy2(ROOT / "docs" / dname, docs_dst / dname)
+
+        # Do not ship partial_gen/: the T4 fp16 self traces are kept as evidence only.
+        # The TPU run regenerates self traces in bf16 (amendment 2026-11-28, section 4).
 
         with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
             for p in sorted(stage.rglob("*")):

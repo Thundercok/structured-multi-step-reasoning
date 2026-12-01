@@ -1,0 +1,30 @@
+{
+  "model": "allenai/Llama-3.1-Tulu-3-8B",
+  "n_scanned": 400,
+  "kept": 239,
+  "dropped": {
+    "wrong_calc": 25,
+    "step_without_calc": 41,
+    "bad_format": 68,
+    "wrong_answer": 27
+  },
+  "self_train_sha256": "0504318679fedcc30564c3f091e953e28a669d87180571d1b3338db0df746b4c",
+  "human_train_sha256": "93298099642914d1e06a9cb79a35e4738889b90c4f0675299ad43b73273dfeb1",
+  "stats": {
+    "self": {
+      "rows": 239,
+      "bad_strict": 0,
+      "over_512": 0,
+      "tokens_mean": 203.5,
+      "tokens_max": 468
+    },
+    "human": {
+      "rows": 239,
+      "bad_strict": 0,
+      "over_512": 0,
+      "tokens_mean": 189.1,
+      "tokens_max": 465
+    }
+  },
+  "problems": []
+}

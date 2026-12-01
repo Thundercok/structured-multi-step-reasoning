@@ -21,57 +21,51 @@
 \maketitle
 
 \begin{abstract}
-Supervised fine-tuning (SFT) on chain-of-thought (CoT) traces can degrade whether a language model's final answer causally depends on its intermediate steps.
-We test what drives this degradation on Qwen3-8B (4-bit LoRA) using deterministic intermediate-value interventions and pre-registered protocols across GSM8K and GSM-Plus.
-First, while counterfactual trace augmentation improves exact step-following over plain SFT on the sealed GSM8K test (+4.8 pp, $p=0.0018$), the gain does not replicate under numerical substitution on GSM-Plus (+1.5 pp, $p=0.689$; holdout +1.4 pp, $p=0.512$), whereas plain SFT's drop below the untuned base model does replicate ($-9.2$ pp, $p=0.0076$).
-Second, isolating trace source on identical questions, fine-tuning on self-generated traces preserves step dependence over human-written traces across two seeds and two disjoint 500-item GSM-Plus splits (+8.6 to +14.3 pp, all $p \le 0.023$).
-Third, a pre-registered 5-level nested mixing sweep (0/25/50/75/100\% human traces, 2 seeds, 10 adapters) confirms a dose-dependent erosion at the adapter level ($b_{\text{human}} = -0.649$, $t(7) = -5.38$, $p = 0.0010$), persisting on the 59-question common intersection ($p = 0.0034$) and on originally correct items ($p = 0.0475$).
-A post-hoc continuation audit reveals a sharp mechanism: 97\%--98\% of continuations still causally plug the edited number into \texttt{Calc:}, step bypass stays flat ($p = 0.335$), and 80\% of the \texttt{follows} drop stems from downstream trajectory derailment \emph{after} consuming the edit ($p = 0.0014$).
+Supervised fine-tuning (SFT) on chain-of-thought (CoT) traces can degrade whether a language model's answer causally depends on its intermediate steps.
+We test what drives this drop on Qwen3-8B (4-bit LoRA) using deterministic intermediate-value interventions and pre-registered protocols across GSM8K and GSM-Plus.
+First, counterfactual trace augmentation beats plain SFT on the sealed GSM8K test (+4.8 pp, $p=0.0018$) but fails under numerical substitution on GSM-Plus (+1.5 pp, $p=0.689$; holdout +1.4 pp, $p=0.512$), whereas plain SFT's drop below base replicates ($-9.2$ pp, $p=0.0076$).
+Second, on identical questions, self-generated traces preserve step dependence over human traces across two seeds and two disjoint 500-item GSM-Plus splits (+8.6 to +14.3 pp, all $p \le 0.023$).
+Third, a 5-level nested mixing sweep (0/25/50/75/100\% human traces, 10 adapters) confirms dose-dependent erosion ($b_{\text{human}} = -0.649$, $t(7) = -5.38$, $p = 0.0010$), persisting on the 59-item common intersection ($p = 0.0034$) and originally correct items ($p = 0.0475$).
+A post-hoc audit shows 97\%--98\% of continuations still plug the edited value into \texttt{Calc:}, bypass stays flat ($p = 0.335$), and 80\% of the drop stems from downstream derailment \emph{after} using the edit ($p = 0.0014$).
+A pre-registered \texttt{fp16} check on Llama-3.1-Tulu-3-8B (239 \texttt{Calc}-clean pairs, 2 seeds) yields mixed results: human traces consistently cut accuracy ($-10.8$ pp), but B1 \texttt{follows} replicates in only 1/2 seeds ($p=0.021$ vs.\ $0.508$) and derailment is inconclusive, scoping our primary findings to Qwen3-8B.
 \end{abstract}
 
 \section{Introduction}
 \label{sec:intro}
 
-Language models often produce plausible chain-of-thought (CoT) rationales whose intermediate steps do not causally govern the final answer \citep{lanham2023measuring,turpin2024language}.
-Recent work shows that ordinary supervised fine-tuning (SFT) can \emph{lower} CoT faithfulness relative to the untuned base model \citep{lobo2024impact}, prompting training-time remedies such as counterfactual trace augmentation and intervention-based objectives \citep{paul2024frodo,swaroop2025lift,akter2025ccr,wang2026case}.
-Yet a basic diagnostic question remains under-explored: \emph{which property of reasoning SFT causes step dependence to erode in the first place?}
+Language models often emit plausible chain-of-thought (CoT) rationales whose intermediate steps do not causally govern the final answer \citep{lanham2023measuring,turpin2024language}.
+Ordinary supervised fine-tuning (SFT) can \emph{lower} CoT faithfulness below the untuned base model \citep{lobo2024impact}, motivating counterfactual and intervention-based training remedies \citep{paul2024frodo,swaroop2025lift,akter2025ccr,wang2026case}.
+Yet a basic diagnostic question remains: \emph{which property of reasoning SFT erodes step dependence in the first place?}
+Parallel work shows that off-policy SFT on externally authored demonstrations induces hallucinations and forgetting compared to on-policy trajectories \citep{gekhman2024does,shenfeld2026sdft,zhang2026onpolicysft,zhao2026onpolicyefficient}, but evaluates accuracy or brevity rather than causal step dependence.
 
-Parallel work on post-training distribution shift shows that off-policy SFT on unfamiliar or externally authored demonstrations induces hallucinations, forgetting, and train--inference mismatch compared to on-policy or self-generated trajectories \citep{gekhman2024does,shenfeld2026sdft,zhang2026onpolicysft,zhao2026onpolicyefficient}.
-Those studies evaluate accuracy, factual forgetting, or token efficiency, not causal dependence on intermediate reasoning steps.
-
-We bridge these two lines through pre-registered, deterministic intervention studies on Qwen3-8B (4-bit LoRA) over GSM8K \citep{cobbe2021training} and GSM-Plus \citep{li2024gsmplus}.
-Instead of LLM judges, we enforce an auditable \texttt{Step}/\texttt{Calc} format inside \texttt{<think>} blocks, perturb one intermediate arithmetic result, and test whether the continuation's final answer matches the analytically propagated target (\texttt{follows}):
+We bridge these lines via pre-registered deterministic interventions on Qwen3-8B (4-bit LoRA) over GSM8K \citep{cobbe2021training} and GSM-Plus \citep{li2024gsmplus}, enforcing an auditable \texttt{Step}/\texttt{Calc} format inside \texttt{<think>} blocks, perturbing one intermediate result, and checking whether the continuation matches the propagated target (\texttt{follows}):
 \begin{enumerate}
-    \setlength{\itemsep}{1pt}
-    \item \textbf{CF SFT is distribution-bound (H1/H2):} Counterfactual SFT beats plain SFT on the sealed GSM8K test (+4.8 pp, $p=0.0018$), but fails across two GSM-Plus splits (+1.5 and +1.4 pp, $p \ge 0.51$), whereas plain SFT's drop below base replicates ($-9.2$ pp, $p=0.0076$).
-    \item \textbf{Trace source drives the gap (H3):} On 229 length- and format-matched problems, self-generated traces beat human-written traces across two seeds and two disjoint 500-item GSM-Plus splits (+8.6 to +14.3 pp, all $p \le 0.023$).
-    \item \textbf{Dose-dependent erosion \& mechanism (H4):} Across nested 0/25/50/75/100\% human-trace mixes (10 adapters), human-trace fraction erodes \texttt{follows} ($b_{\text{human}} = -0.649$, $p = 0.0010$) while lowering accuracy by $\sim$9 pp at matched format validity. Post-hoc decomposition shows 80\% of this drop is downstream derailment \emph{after} consuming the edit ($p=0.0014$), not step bypass ($p=0.335$).
+    \setlength{\itemsep}{0.5pt}
+    \item \textbf{CF SFT is distribution-bound (H1/H2):} Counterfactual SFT beats plain SFT on sealed GSM8K (+4.8 pp, $p=0.0018$) but fails across two GSM-Plus splits (+1.5/+1.4 pp, $p \ge 0.51$), while plain SFT's drop below base replicates ($-9.2$ pp, $p=0.0076$).
+    \item \textbf{Trace source drives the gap (H3):} On 229 matched problems, self-generated traces beat human traces across two seeds and two GSM-Plus splits (+8.6 to +14.3 pp, all $p \le 0.023$).
+    \item \textbf{Dose-dependent erosion \& mechanism (H4):} Across nested 0--100\% human mixes (10 adapters), human-trace fraction erodes \texttt{follows} ($b_{\text{human}} = -0.649$, $p = 0.0010$) and accuracy ($\sim$9 pp); 80\% of the drop is downstream derailment \emph{after} using the edit ($p=0.0014$), not bypass ($p=0.335$).
+    \item \textbf{Mixed cross-family check (H5):} On \texttt{fp16} Llama-3.1-Tulu-3-8B (239 \texttt{Calc}-clean pairs), human traces cut accuracy ($-10.8$ pp) but erode B1 \texttt{follows} in only 1/2 seeds ($p=0.021$ vs.\ $0.508$).
 \end{enumerate}
 
 \section{Related Work}
 \label{sec:related}
 
 \paragraph{CoT Faithfulness and Counterfactual SFT.}
-\citet{lanham2023measuring} and \citet{turpin2024language} show that CoT explanations frequently act as post-hoc rationalizations.
-\citet{lobo2024impact} find that QLoRA SFT on GSM8K reduces faithfulness relative to the base model, while \citet{han2026rfeval} compare large-scale SFT and RL stages via LLM-judged counterfactual edits.
-To improve faithfulness, \textsc{Frodo} \citep{paul2024frodo}, \textsc{LIFT} \citep{swaroop2025lift}, CCR \citep{akter2025ccr}, CST \citep{hase2026cst}, \textsc{CASE} \citep{wang2026case}, and Chain of Faith \citep{meng2026chainoffaith} introduce counterfactual preference, likelihood, masking, or RL rewards.
-We complement these methods by isolating whether \emph{trace-source mismatch} in standard SFT causes the underlying drop.
+\citet{lanham2023measuring} and \citet{turpin2024language} show CoT rationales often act as post-hoc rationalizations.
+\citet{lobo2024impact} find QLoRA SFT on GSM8K lowers faithfulness below base, and \citet{han2026rfeval} compare SFT and RL via LLM-judged edits.
+\textsc{Frodo} \citep{paul2024frodo}, \textsc{LIFT} \citep{swaroop2025lift}, CCR \citep{akter2025ccr}, CST \citep{hase2026cst}, \textsc{CASE} \citep{wang2026case}, and Chain of Faith \citep{meng2026chainoffaith} add counterfactual objectives; we instead isolate whether \emph{trace-source mismatch} in standard SFT drives the drop.
 
 \paragraph{Off-Policy vs.\ On-Policy SFT.}
-\citet{gekhman2024does} show that fine-tuning on unfamiliar factual knowledge linearly increases hallucination.
-Recent work mitigates off-policy distribution mismatch via self-distillation \citep{shenfeld2026sdft}, distribution-discriminant on-policy SFT \citep{zhang2026onpolicysft}, and filtered self-generated rollouts \citep{zhao2026onpolicyefficient}, focusing on accuracy, continual learning, or brevity.
-\citet{peng2026posthoc} study post-hoc rationalization from answer-visible reverse CoT generation; in contrast, all traces in our study are valid forward solutions.
-Most closely related methodologically, \citet{xu2026evidencebypass} show that on-policy distillation can \emph{increase} bypass of edited \emph{external documents} in scientific QA---a valuable contrast to our finding that self-generated SFT \emph{preserves} reliance on \emph{internal arithmetic steps} (Section~\ref{sec:discussion}).
+\citet{gekhman2024does} show unfamiliar SFT examples linearly raise hallucination; \citet{shenfeld2026sdft}, \citet{zhang2026onpolicysft}, and \citet{zhao2026onpolicyefficient} mitigate off-policy shift for accuracy or efficiency, while \citet{peng2026posthoc} study reverse CoT rationalization.
+Most closely related, \citet{xu2026evidencebypass} find on-policy distillation can \emph{increase} bypass of edited \emph{external documents}---contrasting with our finding that self-generated SFT stabilizes reliance on \emph{internal arithmetic steps} (Section~\ref{sec:discussion}).
 
 \section{Method and Pre-Registered Protocols}
 \label{sec:method}
 
-\paragraph{Structured Format and Deterministic Intervention.}
-We train Qwen3-8B (4-bit MLX quantization) with LoRA (rank 8, scale 20, 8 target layers, lr $5\times 10^{-5}$, batch size 1, max sequence length 512) to emit explicit \texttt{Step}/\texttt{Calc} pairs inside \texttt{<think>} tags followed by \mbox{\texttt{Answer: <value>}}.
-Given a generated trace, our deterministic planner identifies an intermediate \texttt{Calc} expression whose result is reused downstream, replaces that numeric result with a perturbed value, truncates the trace immediately after the edited line, and continues greedy decoding (max 512 tokens).
-Each continuation is classified deterministically into \texttt{follows} (exact match to the analytically propagated answer), \texttt{follows\_rounded}, \texttt{follows\_approximate}, \texttt{reverted} (returns to the original unperturbed answer), \texttt{moved} (changes answer when the original trace had no valid analytic target, \texttt{expected = None}), \texttt{other}, or \texttt{no\_answer}.
-Following correctness-conditioning critiques, primary analyses include \emph{all} eligible traces regardless of whether the original answer was correct; originally correct items are reported as a sensitivity check.
-Figure~\ref{fig:example} illustrates the format and a single-step edit.
+\paragraph{Structured Format and Intervention.}
+We train Qwen3-8B (4-bit MLX) with LoRA (rank 8, scale 20, top 8 layers, lr $5\times 10^{-5}$, batch size 1, max length 512) to emit \texttt{Step}/\texttt{Calc} pairs inside \texttt{<think>} followed by \mbox{\texttt{Answer: <value>}}.
+Our deterministic planner finds a reused intermediate \texttt{Calc}, substitutes a perturbed value, truncates after that line, and continues greedy decoding (max 512 tokens), classifying continuations into \texttt{follows} (exact propagated match), \texttt{follows\_rounded}, \texttt{follows\_approximate}, \texttt{reverted} (original answer), \texttt{moved} (changed when \texttt{expected = None}), \texttt{other}, or \texttt{no\_answer} (Figure~\ref{fig:example}).
+Primary analyses include all eligible traces regardless of initial correctness; originally correct items serve as a sensitivity check.
 
 \begin{figure}[t]
 \centering
@@ -82,24 +76,24 @@ Step 2: Total clips. Calc: 48+24=72 $\rightarrow$ Answer: 72\\[2pt]
 \textbf{Edit (prefix):} Step 1: Clips in May. Calc: 48/2=\textbf{30}\\
 \textbf{Target:} 48+30=\textbf{78} \hfill (\texttt{follows}: 78;\ \texttt{reverted}: 72)
 }}
-\caption{Illustration of the \texttt{Step}/\texttt{Calc} format and a deterministic intermediate perturbation.}
+\caption{The \texttt{Step}/\texttt{Calc} format and deterministic edit.}
 \label{fig:example}
 \end{figure}
 
 \paragraph{Experiments and Pre-Registration.}
-All four hypotheses (H1--H4) were pre-registered via git commits before evaluating target splits:
+All hypotheses (H1--H5) were pre-registered in git before evaluating target splits:
 \begin{itemize}
-    \setlength{\itemsep}{1pt}
-    \item \textbf{H1 \& H2 (CF vs.\ Plain vs.\ Base):} 2,000-step adapters on enriched GSM8K plain (7,061 items) vs.\ plain+CF traces (10,180 items), tested once on sealed GSM8K (1,319 items) and replicated on GSM-Plus numerical substitutions (500-item split + 819-item holdout). Untuned \texttt{base\_prefill} uses format instructions and a \texttt{Step 1:} prefill.
-    \item \textbf{H3 (Self vs.\ Human):} From 400 GSM8K train problems, we keep all 229 \texttt{base\_prefill} traces passing format, arithmetic, and answer checks (\texttt{self}), paired with the same 229 human GSM8K traces in \texttt{Step}/\texttt{Calc} (\texttt{human}; 0 off-format, 0 rows $>512$ tokens, mean 209.4 vs.\ 210.2 tokens; 200 steps, seeds 0/1), evaluated on 500 GSM-Plus items.
-    \item \textbf{H4 (Dose Sweep):} Via SHA-256 ranking on the 229 items, we build nested sets $S_0 \subset S_{25} \subset S_{50} \subset S_{75} \subset S_{100}$ (0/57/114/172/229 human rows, exact row order preserved). Reusing the 4 H3 endpoint adapters and training 6 interior adapters (25/50/75\%, seeds 0/1), we evaluate all 10 on 500 disjoint GSM-Plus holdout items.
+    \setlength{\itemsep}{0.5pt}
+    \item \textbf{H1 \& H2 (CF vs.\ Plain vs.\ Base):} 2,000-step adapters on GSM8K plain (7,061) vs.\ plain+CF (10,180), tested once on sealed GSM8K (1,319) and replicated on GSM-Plus (500 + 819 holdout). \texttt{base\_prefill} uses format instructions + \texttt{Step 1:} prefill.
+    \item \textbf{H3 (Self vs.\ Human):} Of 400 GSM8K train items, all 229 \texttt{base\_prefill} traces passing format/arithmetic/answer checks (\texttt{self}) paired with their human \texttt{Step}/\texttt{Calc} traces (\texttt{human}; 0 off-format, 0 $>512$ tokens, mean 209.4 vs.\ 210.2; 200 steps, seeds 0/1), evaluated on 500 GSM-Plus items.
+    \item \textbf{H4 (Dose Sweep):} Nested SHA-256-ranked sets $S_0 \subset S_{25} \subset S_{50} \subset S_{75} \subset S_{100}$ (0/57/114/172/229 human rows), reusing H3 endpoints + 6 interior adapters, evaluated on 500 disjoint GSM-Plus holdout items.
+    \item \textbf{H5 (Cross-Family \texttt{fp16}):} Same 200-step LoRA recipe on \texttt{allenai/Llama-3.1-Tulu-3-8B} (\texttt{fp16}, 2$\times$T4; 239 strict \texttt{1 Step = 1 Calc} pairs, seeds 0/1) on the 500-item holdout.
 \end{itemize}
 
 \paragraph{Adapter-Level Primary Test (H4 Amendment).}
-Prior to running analysis on H4, we amended the primary test to address adapter-level pseudo-replication: a question-only random-intercept GLMM treats observations within an adapter as independent, inflating Type-I error if adapter training variance $\tau > 0$.
-Our pre-registered primary test instead computes the empirical logit $y_c = \operatorname{logit}\big((f_c + 0.5)/(n_c + 1)\big)$ for each of the $10$ adapter cells $c=(\text{seed}, \text{ratio})$ and fits OLS $y_c = b_0 + b_{\text{human}} x_c + b_{\text{seed}} s_c$ with a two-sided $t$-test ($\text{df}=7$, $\alpha=0.05$) on $x_c = k/229$.
-Because original traces with flagged arithmetic (\texttt{expected = None}) can never be labeled \texttt{follows}, our primary metric (\textbf{B1}) restricts to planned items with \texttt{expected != None} and reports the flagged-trace rate separately; the original all-planned metric is reported as a secondary test.
-Per our pre-registered wording rule, we claim ``monotonic'' erosion only if H4 is significant \emph{and} the 5-level mean logits strictly decrease across all intermediate ratios.
+To avoid adapter-level pseudo-replication ($\tau > 0$) in question-only GLMMs, our amended H4 primary test computes empirical logits $y_c = \operatorname{logit}\big((f_c + 0.5)/(n_c + 1)\big)$ per adapter cell $c=(\text{seed}, \text{ratio})$ and fits OLS $y_c = b_0 + b_{\text{human}} x_c + b_{\text{seed}} s_c$ ($\text{df}=7$, $\alpha=0.05$, $x_c = k/229$).
+Primary metric \textbf{B1} restricts to \texttt{expected != None} (reporting flagged rates separately); all-planned is secondary.
+We claim ``monotonic'' only if H4 is significant \emph{and} 5-level mean logits decrease strictly across every step.
 
 \begin{figure*}[t]
 \centering
@@ -184,13 +178,21 @@ A post-hoc audit of all 2,274 B1 continuations (Figure~\ref{fig:dose}b, Table~\r
     \item \textbf{Effect survives on originally correct items.} Restricting B1 to items each adapter solved correctly before intervention preserves the overall slope ($\hat b_{\text{human}} = -0.452$, $p=0.0475$), and restricting the paired 0\% vs.\ 100\% test to B1 items both adapters solved preserves its gaps (Seed 0, $n=125$: 90.4\% vs.\ 80.8\%, $p=0.0018$; Seed 1, $n=129$: 91.5\% vs.\ 86.0\%, $p=0.0391$).
 \end{enumerate}
 
+\subsection{H5: Mixed Cross-Family Check (\texttt{fp16})}
+
+To test cross-family, \texttt{fp16}, and \texttt{Calc}-clean generalization, we ran a 2-seed \texttt{self} vs.\ \texttt{human} check on \texttt{allenai/Llama-3.1-Tulu-3-8B} (239 strict pairs; Table~\ref{tab:h5_full}).
+On the 500-item holdout, human traces consistently cut accuracy (66.6\%/67.2\% vs.\ 78.4\%/77.0\%; base: 80.2\%) and double flagged \texttt{expected = None} traces (24 vs.\ 9--11).
+However, B1 \texttt{follows} replicates in only one seed: Seed~0 matches Qwen ($n=101$, 87.1\% vs.\ 77.2\%, $+9.9$ pp, $p=0.0213 < 0.025$ Holm), while Seed~1 is slightly reversed ($n=110$, 82.7\% vs.\ 85.5\%, $-2.7$ pp, $p=0.508$).
+Because our prose rule required same-sign support on the second seed (omitted in our script), we report H5 conservatively as \textbf{mixed (1/2 seeds)}; H5b derailment is indistinguishable ($p=0.250, 0.219$, opposite signs).
+
 \section{Discussion}
 \label{sec:discussion}
 
 Our results refine both what erodes step dependence under SFT and how counterfactual metrics should be read.
-At full GSM8K scale (2,000 steps), counterfactual augmentation (H1) gave a modest in-distribution gain (+4.8 pp) that vanished on GSM-Plus (+1.4 pp), whereas in a controlled 229-item sweep (200 steps), self-generated traces outperformed human traces by 9--14 pp across seeds and splits.
-Crucially, decomposing continuations shows that standard step-editing metrics conflate \emph{ignoring a step} with \emph{failing to recover after reading an off-trajectory value}: off-policy human SFT barely changes step bypass ($p=0.335$) but sharply degrades off-trajectory continuation and stopping stability ($p=0.0014$).
-Paired with \citet{xu2026evidencebypass}---who find on-policy distillation can increase bypass of edited \emph{external documents}---our audit suggests on-policy traces specifically stabilize execution along a model's \emph{own internal state trajectory}.
+On Qwen3-8B, counterfactual augmentation (H1) gave an in-distribution gain (+4.8 pp) that vanished on GSM-Plus (+1.4 pp), whereas self-generated traces outperformed human traces by 9--14 pp across seeds and splits.
+Decomposing continuations shows that standard step-editing metrics conflate \emph{ignoring a step} with \emph{failing to recover after reading an off-trajectory value}: off-policy human SFT barely changes step bypass ($p=0.335$) but sharply degrades continuation and stopping stability ($p=0.0014$).
+Paired with \citet{xu2026evidencebypass}---where on-policy distillation increased bypass of edited \emph{external documents}---on-policy traces appear to stabilize execution along a model's \emph{internal trajectory}.
+Yet our mixed \texttt{fp16} check on Llama-3.1-Tulu-3-8B (consistent $-11$ pp accuracy loss, but B1 replication in only 1/2 seeds and inconclusive derailment) warns against over-generalizing Qwen3-8B's clean dose-response to all families without larger multi-seed studies.
 
 \clearpage
 \section*{Limitations}
@@ -203,7 +205,7 @@ We highlight six scope and methodological limitations:
     \item \textbf{Different training budgets between H1 and H3/H4:} H1/H2 used 7,061--10,180 training items (2,000 steps), whereas H3/H4 used 229 matched items (200 steps). Because we did not run a factorial cross of trace source $\times$ counterfactual augmentation at the same budget, we do not claim a direct same-budget effect-size comparison between the two interventions.
     \item \textbf{Non-independent endpoints in H4:} The 0\% and 100\% adapters in H4 are the same trained weights evaluated in H3 (disjoint evaluation questions, not independent training runs). Restricting OLS to the 6 newly trained interior adapters (25/50/75\%, $\text{df}=3$) yields a negative but non-significant slope ($\hat b = -0.31$, $p = 0.25$ on B1; $\hat b = -0.44$, $p = 0.16$ on the original metric). Independent seeds at all 5 levels are needed to pin down the interior curve shape.
     \item \textbf{Adapter-dependent eligibility filtering:} Both intervention planning (42\%--51\% of items) and primary metric B1 (excluding 2.8\%--6.7\% flagged traces with \texttt{expected = None}) condition on each adapter's own outputs. While the 59-question common-intersection analysis ($p = 0.0034$) controls for item composition, it covers only 11.8\% of the holdout set.
-    \item \textbf{Single model family, quantization, and domain:} All experiments use a single model (Qwen3-8B, 4-bit MLX) on grade-school arithmetic (GSM8K $\to$ GSM-Plus). Generalization to other model families, full-precision training, or non-arithmetic domains remains untested.
+    \item \textbf{Limited cross-family generalization and domain scope:} Our primary H1--H4 experiments use a single model (Qwen3-8B, 4-bit MLX) on grade-school arithmetic (GSM8K $\to$ GSM-Plus). Our \texttt{fp16} cross-family check on \texttt{allenai/Llama-3.1-Tulu-3-8B} (an open checkpoint substituted for gated \texttt{meta-llama/Llama-3.1-8B-Instruct} via an amendment authored and bundled before execution but committed afterward) yielded mixed B1 replication (1/2 seeds; smaller shared B1 sets of $n=101, 110$) and inconclusive H5b derailment. Larger multi-seed replications across model families and non-arithmetic domains remain necessary.
     \item \textbf{Step-following $\ne$ full faithfulness:} Following a perturbed arithmetic value measures causal sensitivity to an intermediate calculation, not whether the model's conceptual reasoning is free of unstated heuristics.
 \end{enumerate}
 
@@ -211,11 +213,12 @@ We highlight six scope and methodological limitations:
 AI coding assistants (Claude Code and OpenAI Codex) were used to write, refactor, test
 and review parts of the training, evaluation and analysis code. AI assistants were also
 used to discuss and critique research ideas and experimental designs; all final choices
-were the author's. All pre-registrations and their amendments, including analysis code
+were the author's. All pre-registrations (H1--H5) and H4's adapter-level amendment, including analysis code
 and decision thresholds, were committed by the author before the analyses they govern
-were run, and every reported number was re-derived from raw evaluation files by
-committed scripts. In writing, AI assistants were used only for language editing and to
-cross-check reported numbers. The author is responsible for all content.
+were run (H5's checkpoint-substitution amendment was authored and bundled prior to
+execution and committed afterward), and every reported number was re-derived from raw
+evaluation files by committed scripts. In writing, AI assistants were used only for
+language editing and to cross-check reported numbers. The author is responsible for all content.
 
 
 {\let\origbibitem\bibitem
@@ -287,5 +290,44 @@ Step 3: He also needs to get one of each for everyone, so he needs 1 x 36 = 36 c
 Step 4: So he needs to buy 72 + 36 = 108 cupcakes. Calc: 72+36=108\\
 </think> $\rightarrow$ Answer: 108
 }}
+
+\clearpage
+\twocolumn[{%
+\section{Full 5-Cell H5 Cross-Family Audit (\texttt{Llama-3.1-Tulu-3-8B}, \texttt{fp16})}
+\label{app:h5}
+\vspace{4pt}
+\begingroup
+\centering
+\footnotesize
+\setlength{\tabcolsep}{0pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrlrrrrrrrrrrrrrr@{}}
+\toprule
+\textbf{Cell} & \textbf{Fmt} & \textbf{Acc (\% [Wilson 95\%])} & \textbf{Trn} & \textbf{Pln} & \textbf{Flg} & \textbf{B1\%} & \textbf{All\%} & \textbf{fol} & \textbf{rnd} & \textbf{app} & \textbf{rev} & \textbf{oth} & \textbf{mov} & \textbf{noa} & \textbf{Byp} & \textbf{Der} \\
+\midrule
+base\_prefill & 393 & 401 (80.2 [76.5, 83.5]) & 1 & 258 &  7 & 86.1 & 83.7 & 216 & 17 & 2 & 10 &  8 &  5 & 0 & 10 &  6 \\
+\midrule
+self\_s0      & 301 & 392 (78.4 [74.6, 81.8]) & 1 & 220 & 11 & 86.1 & 81.8 & 180 &  9 & 3 & 13 &  7 &  8 & 0 & 10 &  7 \\
+human\_s0     & 318 & 333 (66.6 [62.4, 70.6]) & 6 & 192 & 24 & 76.2 & 66.7 & 128 & 11 & 4 & 13 & 14 & 21 & 1 & 12 & 13 \\
+\midrule
+self\_s1      & 297 & 385 (77.0 [73.1, 80.5]) & 5 & 218 &  9 & 82.3 & 78.9 & 172 & 10 & 4 & 11 & 14 &  7 & 0 & 10 & 13 \\
+human\_s1     & 294 & 336 (67.2 [63.0, 71.2]) & 5 & 188 & 24 & 83.5 & 72.9 & 137 & 12 & 2 &  5 &  9 & 23 & 0 &  6 &  7 \\
+\bottomrule
+\end{tabular*}
+\captionof{table}{Complete 5-cell H5 descriptive metrics on the 500-item GSM-Plus holdout using \texttt{allenai/Llama-3.1-Tulu-3-8B} (\texttt{fp16}, 2$\times$T4, 239 strict \texttt{1 Step = 1 Calc} training pairs). Column definitions match Table~\ref{tab:h4_full}.}
+\label{tab:h5_full}
+\endgroup
+\vspace{10pt}
+}]
+
+Table~\ref{tab:h5_full} reports all five cells of H5 on the 500-item GSM-Plus holdout.
+Training scanned the first 400 \texttt{Calc}-clean GSM8K candidates and retained $K=239$ strict pairs (0 \texttt{bad\_strict}, 0 rows $>512$ tokens; mean 203.5 vs.\ 189.1 tokens for \texttt{self} vs.\ \texttt{human}).
+Paired exact McNemar tests (\texttt{self} vs.\ \texttt{human}):
+\begin{itemize}
+    \setlength{\itemsep}{2pt}
+    \item \textbf{Primary B1:} Seed~0 ($n=101$, 87.1\% vs.\ 77.2\%, 13/3 discordant, $+9.9$ pp $[+2.4, +17.4]$, $p=0.0213$); Seed~1 ($n=110$, 82.7\% vs.\ 85.5\%, 3/6, $-2.7$ pp $[-8.0, +2.6]$, $p=0.5078$).
+    \item \textbf{Secondary all-planned:} Seed~0 ($n=111$, 82.0\% vs.\ 71.2\%, 16/4, $+10.8$ pp, $p=0.0118$); Seed~1 ($n=121$, 81.0\% vs.\ 77.7\%, 10/6, $+3.3$ pp, $p=0.4545$).
+    \item \textbf{Sensitivity \texttt{originally\_correct} B1:} Seed~0 ($n=87$, 88.5\% vs.\ 82.8\%, 8/3, $+5.7$ pp, $p=0.2266$); Seed~1 ($n=95$, 84.2\% vs.\ 86.3\%, 2/4, $-2.1$ pp, $p=0.6875$).
+    \item \textbf{Pre-registered H5b (\texttt{human} vs.\ \texttt{self}):} Derailment Seed~0 ($5$ vs.\ $2$, 3/0, $p=0.250$), Seed~1 ($4$ vs.\ $8$, 1/5, $p=0.219$); Bypass Seed~0 ($8$ vs.\ $4$, 6/2, $p=0.289$), Seed~1 ($5$ vs.\ $5$, 1/1, $p=1.000$).
+\end{itemize}
 
 \end{document}

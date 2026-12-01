@@ -23,6 +23,12 @@ import sys
 import time
 from pathlib import Path
 
+for _opt_mod in ("torchaudio", "torchvision"):
+    try:
+        __import__(_opt_mod)
+    except Exception:
+        sys.modules[_opt_mod] = None
+
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -32,7 +38,7 @@ from structured_llm.evaluate import INSTRUCTION, PREFILLS, summarize as summariz
 from structured_llm.intervene import classify, tally
 from structured_llm.trace import _numbers, calc_is_correct, check, parse
 
-DEFAULT_MODEL = "meta-llama/Llama-3.1-8B-Instruct"
+DEFAULT_MODEL = "allenai/Llama-3.1-Tulu-3-8B"
 TARGET_MODULES = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
 NUM_LORA_LAYERS = 8
 LORA_RANK = 8
@@ -121,7 +127,13 @@ def format_training_chat(tokenizer, question: str, trace_text: str) -> str:
 
 
 def strip_stop_tokens(text: str, tokenizer) -> str:
-    for tok in ("<|eot_id|>", "<|end_of_text|>", tokenizer.eos_token):
+    stops = (
+        "<|eot_id|>",
+        "<|end_of_text|>",
+        getattr(tokenizer, "eos_token", None),
+        getattr(tokenizer, "pad_token", None),
+    )
+    for tok in stops:
         if tok and tok in text:
             text = text.split(tok, 1)[0]
     return text
@@ -242,6 +254,19 @@ def cmd_prep_pool(out_dir: Path, max_candidates: int = 2000) -> dict:
 # ---------------------------------------------------------------------------
 # PyTorch / HF helpers (lazy-imported only on GPU commands)
 # ---------------------------------------------------------------------------
+def _patch_peft_optional_backends() -> None:
+    """Prevent incompatible pre-installed optional quantizers (e.g. torchao 0.10 on Kaggle) from raising in PEFT."""
+    import peft.import_utils as piu
+
+    piu.is_torchao_available = lambda: False
+    try:
+        import peft.tuners.lora.torchao as pt_ao
+
+        pt_ao.is_torchao_available = lambda: False
+    except Exception:
+        pass
+
+
 def _load_hf(model_id: str, adapter_dir: Path | None = None):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -257,9 +282,10 @@ def _load_hf(model_id: str, adapter_dir: Path | None = None):
         device_map="auto",
     )
     if adapter_dir is not None:
+        _patch_peft_optional_backends()
         from peft import PeftModel
 
-        model = PeftModel.from_pretrained(model, str(adapter_dir))
+        model = PeftModel.from_pretrained(model, str(adapter_dir)).merge_and_unload().to(torch.float16)
     model.eval()
     return model, tok
 
@@ -289,7 +315,7 @@ def _batched_greedy(model, tok, prompts: list[str], max_new_tokens: int) -> list
     for seq in out:
         gen_ids = seq[in_len:]
         # Trim trailing pad tokens if any
-        raw = tok.decode(gen_ids, skip_special_tokens=False)
+        raw = tok.decode(gen_ids, skip_special_tokens=False, clean_up_tokenization_spaces=False)
         clean = strip_stop_tokens(raw, tok)
         n_tok = len(tok.encode(clean, add_special_tokens=False))
         results.append((clean, n_tok))
@@ -297,6 +323,19 @@ def _batched_greedy(model, tok, prompts: list[str], max_new_tokens: int) -> list
 
 
 def cmd_gen_self(bundle_dir: Path, run_dir: Path, model_id: str = DEFAULT_MODEL) -> dict:
+    chk_path = run_dir / "check.json"
+    s_path = run_dir / "data" / "self" / "train.jsonl"
+    h_path = run_dir / "data" / "human" / "train.jsonl"
+    if chk_path.exists() and s_path.exists() and h_path.exists():
+        cached_chk = json.loads(chk_path.read_text())
+        if (
+            not cached_chk.get("problems")
+            and sha256_file(s_path) == cached_chk.get("self_train_sha256")
+            and sha256_file(h_path) == cached_chk.get("human_train_sha256")
+        ):
+            print(f"Skip gen-self: verified cached check.json (kept={cached_chk.get('kept')})", flush=True)
+            return cached_chk
+
     bman = json.loads((bundle_dir / "bundle_manifest.json").read_text())
     cand_path = bundle_dir / "candidates_strict.jsonl"
     if sha256_file(cand_path) != bman["candidates_sha256"]:
@@ -338,6 +377,7 @@ def cmd_gen_self(bundle_dir: Path, run_dir: Path, model_id: str = DEFAULT_MODEL)
                     existing[c["id"]] = rec
                     fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
                 fh.flush()
+                print(f"[gen-self] {min(i + BATCH_SIZE_EVAL, len(todo))}/{len(todo)} ({dt}s/item)", flush=True)
 
         # Check how many pass keep_strict_record
         reasons = Counter()
@@ -406,6 +446,7 @@ def cmd_gen_self(bundle_dir: Path, run_dir: Path, model_id: str = DEFAULT_MODEL)
 
 def cmd_train(run_dir: Path, seed: int, src: str, model_id: str = DEFAULT_MODEL) -> Path:
     import torch
+    _patch_peft_optional_backends()
     from peft import LoraConfig, get_peft_model
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -440,10 +481,14 @@ def cmd_train(run_dir: Path, seed: int, src: str, model_id: str = DEFAULT_MODEL)
         layers_to_transform=layers,
     )
     model = get_peft_model(base, cfg)
+    # Keep trainable LoRA weights in float32 so Adam (eps=1e-8, lr=5e-5) never NaNs/underflows in fp16
+    for p in model.parameters():
+        if p.requires_grad:
+            p.data = p.data.float()
     model.train()
 
     # Exact MLX-matching optimizer: Adam, constant lr=5e-5, batch_size=1, 200 steps, full-sequence CE
-    opt = torch.optim.Adam((p for p in model.parameters() if p.requires_grad), lr=LR)
+    opt = torch.optim.Adam([p for p in model.parameters() if p.requires_grad], lr=LR)
     order = list(range(len(rows)))
     rng = random.Random(seed)
     rng.shuffle(order)
@@ -455,8 +500,12 @@ def cmd_train(run_dir: Path, seed: int, src: str, model_id: str = DEFAULT_MODEL)
         ids = tok.encode(row["text"], add_special_tokens=False)[:MAX_SEQ_LEN]
         inp = torch.tensor([ids], dtype=torch.long, device=first_dev)
         opt.zero_grad(set_to_none=True)
-        out = model(input_ids=inp, labels=inp)
-        loss = out.loss
+        out = model(input_ids=inp, use_cache=False)
+        shift_logits = out.logits[:, :-1, :].float().contiguous()
+        shift_labels = inp[:, 1:].to(shift_logits.device).contiguous()
+        loss = torch.nn.functional.cross_entropy(
+            shift_logits.view(-1, shift_logits.size(-1)), shift_labels.view(-1)
+        )
         loss.backward()
         opt.step()
         losses.append(float(loss.detach().cpu()))
@@ -509,6 +558,8 @@ def cmd_eval_and_intervene(
                 }
                 fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
             fh.flush()
+            if (i // BATCH_SIZE_EVAL + 1) % 10 == 0 or i + BATCH_SIZE_EVAL >= len(todo):
+                print(f"[eval {tag}] clean {min(i + BATCH_SIZE_EVAL, len(todo))}/{len(todo)} ({dt}s/item)", flush=True)
 
     clean_records = read_jsonl(clean_file)
     (out_dir / "summary.json").write_text(json.dumps({
@@ -540,6 +591,8 @@ def cmd_eval_and_intervene(
                 }
                 fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
             fh.flush()
+            if (i // BATCH_SIZE_EVAL + 1) % 10 == 0 or i + BATCH_SIZE_EVAL >= len(planned_todo):
+                print(f"[eval {tag}] intervene {min(i + BATCH_SIZE_EVAL, len(planned_todo))}/{len(planned_todo)}", flush=True)
 
 
 # ---------------------------------------------------------------------------
