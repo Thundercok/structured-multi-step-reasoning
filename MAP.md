@@ -12,6 +12,9 @@ Lập ngày 2026-12-01. Mọi con số bên dưới đã được dò lại tớ
 | EACL 2027 SRW | 2026-12-15 | `docs/paper/eacl2027_srw/main.tex` | Nguồn trace (self / human) quyết định mô hình có làm theo bước bị sửa không, theo liều (H3, H4) |
 | NCKH | chưa rõ | `docs/paper/nckh_structured_reasoning.tex`, `docs/nckh_defense_guide.md` | Chương trình độc lập bắt lỗi lập luận tốt hơn chương trình dịch ("Circular Confirmation Trap") |
 
+**Trạng thái bài EACL: đã xong, đóng băng 2026-12-01** (tag `eacl2027-srw-final`; 367/367 số khớp file thô, xem
+`audit/eacl_table_check_20261201/RESULTS.md`). Chỉ còn bước nộp. Bài NCKH chưa xong.
+
 **Hai bài chỉ chung nhóm E1–E3.** Bài NCKH không nhắc H3/H4, trong khi đó là kết quả tiền đăng ký mạnh nhất của repo.
 Claim trung tâm của NCKH (N3) chỉ có trên tập dev, 24 lỗi, nhãn tự động, chưa có người rà. Đây là quyết định cần chốt
 trước khi bảo vệ: xem mục 5.

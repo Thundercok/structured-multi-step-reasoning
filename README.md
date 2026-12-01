@@ -3,7 +3,14 @@
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/)
 [![MLX](https://img.shields.io/badge/optimized-Apple%20Silicon%20MLX-black.svg)](https://github.com/ml-explore/mlx)
 [![Status](https://img.shields.io/badge/status-active%20research-green.svg)](docs/research_plan.md)
+[![EACL 2027 SRW](https://img.shields.io/badge/EACL%202027%20SRW%20paper-complete-brightgreen.svg)](docs/paper/eacl2027_srw/main.pdf)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20adapters-trace--dose%20LoRA-yellow.svg)](https://huggingface.co/thundercockk/qwen3-8b-trace-dose-lora)
+
+> **Bài EACL 2027 SRW: đã xong (đóng băng 2026-12-01).** Bản cuối: [`docs/paper/eacl2027_srw/main.pdf`](docs/paper/eacl2027_srw/main.pdf),
+> tag `eacl2027-srw-final`. Mọi con số trong bài (367/367) đã được tính lại từ file thô và khớp:
+> [`audit/eacl_table_check_20261201/RESULTS.md`](audit/eacl_table_check_20261201/RESULTS.md), chạy lại bằng
+> `bash audit/eacl_table_check_20261201/run.sh`. Không sửa claim hay số của bài nữa; việc còn lại chỉ là nộp lên
+> OpenReview (hạn 2026-12-15 AoE). Các thí nghiệm khác trong repo (H5 Llama-3.1, bài NCKH) vẫn đang làm và không thuộc bài này.
 
 Đề tài nghiên cứu khoa học sinh viên (NCKH). Câu hỏi chính: **khi một mô hình ngôn ngữ viết ra các bước giải toán,
 đáp án cuối của nó có thật sự dựa vào các bước đó không?** Hay mô hình đã "biết" đáp án từ trước, và các bước chỉ
