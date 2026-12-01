@@ -5,7 +5,7 @@
 ## Sai ở đâu
 
 - 101 câu `heldout_tail` lấy từ `train_pool[-101:]`, tức chính nhóm câu dùng để huấn luyện. 100/101 câu có trong `train.jsonl` của cả bản thường và bản phản thực. Với 2.000 vòng, batch 1, mô hình chỉ xem tối đa 2.000 mẫu nên có thể chưa gặp hết, nhưng không gọi được là held-out.
-- 99 câu valid được dùng khi theo dõi huấn luyện và so checkpoint. Commit `767ec9b8` đã ghi valid không còn sạch.
+- 99 câu valid được dùng khi theo dõi huấn luyện và so checkpoint. Commit `2ea61498` đã ghi valid không còn sạch.
 - 100 câu dev đã được đọc khi phân tích lỗi. Vì vậy cả 199 câu còn lại chỉ là kết quả thăm dò.
 
 ## Số liệu sau khi bỏ 101 câu `heldout_tail`

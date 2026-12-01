@@ -1,7 +1,7 @@
 # Kết quả tập test GSM8K niêm phong
 
 Chạy một lần duy nhất, từ 2026-11-11 17:37 đến 2026-11-13 17:25, theo [bản đăng ký trước](../../docs/sealed_test_gsm8k_prereg.md)
-ở commit `bfa6181b`. Commit đó được push trước khi tải tập test. Số liệu lấy từ `results.json`, sinh bởi
+ở commit `6f829dd6`. Commit đó được push trước khi tải tập test. Số liệu lấy từ `results.json`, sinh bởi
 `analyze.py`. Các giá trị p đã được tính lại độc lập và khớp.
 
 - Dữ liệu: 1.319 câu, sha256 trong `data_manifest.json`, không câu nào trùng với train, valid hay dev, không loại câu nào.

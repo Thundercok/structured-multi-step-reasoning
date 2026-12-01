@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Trace source (self vs human), 200 iterations, per docs/trace_source_prereg.md (commit 38a70de3).
+# Trace source (self vs human), 200 iterations, per docs/trace_source_prereg.md (commit 7b248b94).
 # Re-running resumes: evaluate skips finished ids; training is skipped once adapters.safetensors exists.
 
 set -eu

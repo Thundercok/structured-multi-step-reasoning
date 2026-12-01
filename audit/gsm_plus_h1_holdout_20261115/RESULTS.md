@@ -1,6 +1,6 @@
 # Kết quả: H1 trên 819 câu GSM-Plus còn lại
 
-Đăng ký trước: [`docs/gsm_plus_h1_holdout_prereg.md`](../../docs/gsm_plus_h1_holdout_prereg.md), commit `eae137c7`,
+Đăng ký trước: [`docs/gsm_plus_h1_holdout_prereg.md`](../../docs/gsm_plus_h1_holdout_prereg.md), commit `897c6da3`,
 push trước khi có kết quả. Chạy 2026-11-15 17:20 đến 2026-11-16 04:33 bằng `run.sh`. Số liệu từ `results.json`, đã
 tính lại độc lập từ các file `*_interventions.jsonl` và khớp.
 

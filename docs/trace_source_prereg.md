@@ -2,10 +2,10 @@
 
 Ghi ngày 2026-11-16, hoàn tất ngày 2026-11-17. Người làm đề tài chấp nhận quy tắc đọc ngày 2026-11-17, trước khi sinh
 vết, huấn luyện hay chấm bất cứ gì. Hướng nghiên cứu: [khảo sát](related_work_survey_rl_stages_20261116.md), mục "Quyết định".
-Code: `structured_llm/self_traces.py` (commit `454aee36`).
+Code: `structured_llm/self_traces.py` (commit `b4a26fff`).
 
 **N** và **số vòng** được điền ngày 2026-11-17, sau kết quả
-[mức bám bước theo số vòng](sft_dose_response_prereg.md) (commit `39c7ecc6`) và trước khi sinh vết. Người làm đề tài
+[mức bám bước theo số vòng](sft_dose_response_prereg.md) (commit `12a8f9d4`) và trước khi sinh vết. Người làm đề tài
 chọn 200 vòng vì chi phí: khoảng 10–11 giờ, so với khoảng 40 giờ cho 2.000 vòng. Kết quả số vòng là "không phân biệt
 được", nên lựa chọn này **không** dựa trên kết luận rằng mức giảm xảy ra sớm. Ở 200 vòng, Plain có `follows` 73%, so
 với 71% ở 2.000 vòng và 84% ở mô hình gốc; các con số này chỉ để mô tả.
@@ -41,7 +41,7 @@ Dự đoán không đổi phép kiểm. H3 vẫn là kiểm định hai phía.
 4. Cả `self` và `human` dùng **đúng K câu đó**. Hai tập chỉ khác nhau ở phần vết. Tập valid giống nhau
    (`data/structured_gsm8k_enriched_v1/valid.jsonl`).
 
-`keep()` đã chốt trong commit `454aee36` và không sửa sau khi thấy tỉ lệ giữ. Vết bị loại không được sửa tay.
+`keep()` đã chốt trong commit `b4a26fff` và không sửa sau khi thấy tỉ lệ giữ. Vết bị loại không được sửa tay.
 
 - **N:** bắt đầu với **400**. Chọn sao cho K ≥ số vòng, để với batch size 1 không câu nào bị học
   hai lần, giống Plain. Trên GSM-Plus `keep()` giữ khoảng 50%, nên dự kiến N ≈ 2 × số vòng. Tỉ lệ trên tập train

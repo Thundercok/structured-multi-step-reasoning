@@ -1,6 +1,6 @@
 # Kết quả: kiểm chứng lại trên GSM-Plus
 
-Đăng ký trước: [`docs/gsm_plus_replication_prereg.md`](../../docs/gsm_plus_replication_prereg.md), commit `e0e2020b`,
+Đăng ký trước: [`docs/gsm_plus_replication_prereg.md`](../../docs/gsm_plus_replication_prereg.md), commit `06394e40`,
 push trước khi tải dữ liệu. Chạy 2026-11-14 14:04 đến 2026-11-15 01:17 bằng `run.sh`. Số liệu từ `results.json`
 (do `analyze.py` ghi), đã tính lại độc lập từ các file `*_interventions.jsonl` và khớp.
 

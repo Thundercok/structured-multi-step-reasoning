@@ -1,7 +1,7 @@
 # Kết quả: nguồn vết huấn luyện (self và human) và mức bám bước
 
-Đăng ký trước: [`docs/trace_source_prereg.md`](../../docs/trace_source_prereg.md), commit `38a70de3`. Script chạy và
-phân tích được commit ở `74db4bc3`, trước khi sinh vết. Hai commit này chưa được push trước khi có kết quả, nên thứ tự
+Đăng ký trước: [`docs/trace_source_prereg.md`](../../docs/trace_source_prereg.md), commit `7b248b94`. Script chạy và
+phân tích được commit ở `1e6649b6`, trước khi sinh vết. Hai commit này chưa được push trước khi có kết quả, nên thứ tự
 chỉ được chứng minh bằng git cục bộ.
 
 Lượt chạy bắt đầu lúc 2026-11-17 14:44 bằng `run.sh` và xong lúc 2026-11-18 02:02. Người làm đề tài cho dừng giữa

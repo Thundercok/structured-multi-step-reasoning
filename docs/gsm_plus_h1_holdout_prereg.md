@@ -1,7 +1,7 @@
 # Đăng ký trước: H1 trên 819 câu GSM-Plus còn lại
 
 Ghi ngày 2026-11-15, sau khi đã có kết quả lượt 500 câu
-([RESULTS.md](../audit/gsm_plus_replication_20261114/RESULTS.md), commit `b16a907e`), trước khi chạy mô hình trên
+([RESULTS.md](../audit/gsm_plus_replication_20261114/RESULTS.md), commit `35d0f978`), trước khi chạy mô hình trên
 819 câu còn lại. Chưa đọc câu hỏi hay đầu ra nào của 819 câu này. Commit chứa file này là mốc thời gian.
 
 ## Đã biết lúc ghi

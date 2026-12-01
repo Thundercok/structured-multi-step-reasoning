@@ -119,7 +119,7 @@ Nếu rơi vào dòng thứ hai, đó chỉ là giả thuyết cho thí nghiệm
 
 **Dự đoán:** không có dự đoán nào được ghi trước khi nhóm đối chứng được chấm.
 
-**Ghi chú về thời điểm (2026-11-11).** Mục này được viết lúc 14:32 ngày 2026-11-10 nhưng được commit sau commit kết quả `a288aeef`, nên lịch sử git không chứng minh được bảng trên có trước kết quả vòng 1.000 của nhóm đối chứng. Khi mục này được commit, chưa checkpoint vòng 150 nào được chấm.
+**Ghi chú về thời điểm (2026-11-11).** Mục này được viết lúc 14:32 ngày 2026-11-10 nhưng được commit sau commit kết quả `68fb1968`, nên lịch sử git không chứng minh được bảng trên có trước kết quả vòng 1.000 của nhóm đối chứng. Khi mục này được commit, chưa checkpoint vòng 150 nào được chấm.
 
 **Đối chiếu với bảng trên (thăm dò, làm sau khi có kết quả).** Nhóm đối chứng bị cắt 25 ca, không tách được khỏi 20 ca của nhóm can thiệp ($p = 0{,}424$) và dưới mức 26 ca của dòng thứ nhất. So với lượt gốc trên cùng 100 câu, ghép cặp bằng McNemar chính xác:
 

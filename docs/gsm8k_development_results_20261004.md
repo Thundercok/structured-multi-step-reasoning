@@ -53,7 +53,7 @@ Phân công và bước đọc paper nằm trong [bảng việc](research_work_s
 
 ## Bằng chứng
 
-- [Raw run](../audit/gsm8k-fixed-baseline-measured-20261004/manifest.json): commit sạch `3dcd2c9bf17c7a451463c3fe4835bd70f8ae14a2`, model snapshot `545dc4251c05440727734bcd94334791f6ab0192` được xác minh nội dung upstream.
+- [Raw run](../audit/gsm8k-fixed-baseline-measured-20261004/manifest.json): commit sạch `b386f725683d7c54ffe7cd3596606595512bd4f0`, model snapshot `545dc4251c05440727734bcd94334791f6ab0192` được xác minh nội dung upstream.
 - [Audit](../audit/gsm8k-fixed-baseline-review-20261004/manifest.json), [bảng đầy đủ](../audit/gsm8k-fixed-baseline-review-20261004/report.md), [kiểm chứng](../audit/gsm8k-fixed-baseline-review-20261004/verification.json): 69 record khớp log flushed, prompt/đáp án/score/token/tool được kiểm tra lại.
 - [Replay](../audit/gsm8k-fixed-baseline-replay-20261004/manifest.json): sáu artifact khớp từng byte. Audit/replay không gọi model mới.
 - [Protocol đã chốt cho pilot](gsm8k_development_protocol_20261004.md), [nguồn có license và hash](../audit/gsm8k-source-20261004/manifest.json), [duyệt và loại câu trước generation](../data/gsm8k_development_reviewed_v1/manifest.json).
