@@ -10,7 +10,13 @@
 > tag `eacl2027-srw-final`. Mọi con số trong bài (367/367) đã được tính lại từ file thô và khớp:
 > [`audit/eacl_table_check_20261201/RESULTS.md`](audit/eacl_table_check_20261201/RESULTS.md), chạy lại bằng
 > `bash audit/eacl_table_check_20261201/run.sh`. Không sửa claim hay số của bài nữa; việc còn lại chỉ là nộp lên
-> OpenReview (hạn 2026-12-15 AoE). Các thí nghiệm khác trong repo (H5 Llama-3.1, bài NCKH) vẫn đang làm và không thuộc bài này.
+> OpenReview (hạn 2026-12-15 AoE).
+>
+> **Kiểm chứng mở rộng `fp16` (H5–H7, sau bản đóng băng EACL):**
+> - **H5 (`Llama-3.1-Tulu-3-8B` `fp16`, 500 câu GSM-Plus):** kết quả hỗn hợp (`1/2` seed: Seed 0 `+9,9 pp`, `p = 0,0213`; Seed 1 `−2,7 pp`, `p = 0,5078`).
+> - **H6 (`Qwen/Qwen3-8B` `fp16`, 194 cặp sạch `Calc:`, 319 câu GSM-Plus mới):** `not_distinguishable` (Seed 0 `−3,3 pp`, `p = 0,5078`; Seed 1 `−1,3 pp`, `p = 1,000`). Nguồn: [`audit/qwen3_strict_ablation_20261201/run_qwen3_h6/results.json`](audit/qwen3_strict_ablation_20261201/run_qwen3_h6/results.json).
+> - **H7 (`Qwen/Qwen3-8B` `fp16`, đúng 229 cặp gốc, cùng 319 câu):** `not_distinguishable` (Seed 0 `+6,5 pp`, `p = 0,1094`; Seed 1 `−2,6 pp`, `p = 0,6875`). Nguồn: [`audit/qwen3_fp16_229_control_20261201/run_qwen3_h7/results.json`](audit/qwen3_fp16_229_control_20261201/run_qwen3_h7/results.json).
+> - **Kết luận điều kiện biên:** Hiệu ứng `self > human` mạnh ở H3/H4 phụ thuộc vào cấu hình **`4-bit` MLX** và không tái lập ổn định ở **`fp16` PyTorch**. Dự án tiếp nối (State-Centric Computational Reasoning / SLSC) đã được tách sang repo [`Thundercok/state-centric-reasoning`](https://github.com/Thundercok/state-centric-reasoning).
 
 Đề tài nghiên cứu khoa học sinh viên (NCKH). Câu hỏi chính: **khi một mô hình ngôn ngữ viết ra các bước giải toán,
 đáp án cuối của nó có thật sự dựa vào các bước đó không?** Hay mô hình đã "biết" đáp án từ trước, và các bước chỉ

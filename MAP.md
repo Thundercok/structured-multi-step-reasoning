@@ -3,14 +3,17 @@
 Đọc file này trước mọi file khác. Mục đích: biết repo **đang bảo vệ claim nào**, mỗi claim lấy số từ đâu, và phần nào
 có thể bỏ qua. File này không thay `docs/research_plan.md`; nó chỉ trỏ vào đó.
 
-Lập ngày 2026-12-01. Mọi con số bên dưới đã được dò lại tới file kết quả gốc (cột "Nguồn"), không chép từ bài báo.
+Lập ngày 2026-12-01 (cập nhật 2026-12-02: bổ sung H5–H7 `fp16`). Mọi con số bên dưới đã được dò lại tới file kết quả gốc (cột "Nguồn"), không chép từ bài báo.
 
-## 1. Hai đích, hai câu chuyện
+## 1. Hai đích + kiểm chứng `fp16` sau đóng băng
 
-| Đích | Hạn | File | Claim trung tâm |
+| Đích | Hạn / Trạng thái | File | Claim trung tâm |
 | --- | --- | --- | --- |
-| EACL 2027 SRW | 2026-12-15 | `docs/paper/eacl2027_srw/main.tex` | Nguồn trace (self / human) quyết định mô hình có làm theo bước bị sửa không, theo liều (H3, H4) |
+| EACL 2027 SRW | 2026-12-15 (đóng băng `eacl2027-srw-final`) | `docs/paper/eacl2027_srw/main.tex` | Nguồn trace (self / human) quyết định mô hình có làm theo bước bị sửa không, theo liều (H3, H4 trên `Qwen3-8B-4bit` MLX) |
+| Kiểm chứng `fp16` (H5–H7) | Hoàn thành `2026-12-01` | `docs/llama31_trace_source_prereg.md`, `docs/qwen3_strict_ablation_prereg.md`, `docs/qwen3_fp16_229_control_prereg.md` | H5 (`Llama-3.1-8B` `fp16`): hỗn hợp `1/2` seed (`+9,9 pp`, `p=0,021`; `−2,7 pp`, `p=0,508`). H6 (`Qwen3-8B` `fp16`, 194 cặp sạch) & H7 (`Qwen3-8B` `fp16`, 229 cặp gốc): cả hai `not_distinguishable` (`p ≥ 0,109`) → hiệu ứng H3/H4 nhạy với `4-bit` MLX vs `fp16`. |
 | NCKH | chưa rõ | `docs/paper/nckh_structured_reasoning.tex`, `docs/nckh_defense_guide.md` | Chương trình độc lập bắt lỗi lập luận tốt hơn chương trình dịch ("Circular Confirmation Trap") |
+
+*(Dự án kế tiếp SLSC/SCCR đã được tách hẳn sang repo `Thundercok/state-centric-reasoning`.)*
 
 **Trạng thái bài EACL: đã xong, đóng băng 2026-12-01** (tag `eacl2027-srw-final`; 367/367 số khớp file thô, xem
 `audit/eacl_table_check_20261201/RESULTS.md`). Chỉ còn bước nộp. Bài NCKH chưa xong.
