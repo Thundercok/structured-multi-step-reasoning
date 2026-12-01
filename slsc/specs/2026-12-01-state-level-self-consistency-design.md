@@ -2,7 +2,7 @@
 
 - **Ngày:** 2026-12-01
 - **Trạng thái:** bản thiết kế hướng đi, chờ duyệt. Chưa phải Formal Specification v0.1 (deliverable 2 trong
-  [`docs/brief.md`](../../brief.md)).
+  [`brief.md`](../brief.md)).
 - **Quan hệ với brief:** không đổi quyết định nào đã chốt. Tài liệu này chọn miền (Theory of Mind), chọn đóng góp chính
   (một phương pháp suy luận mới), và ghi lại các hướng đã bỏ cùng lý do. Thứ tự deliverable của brief giữ nguyên.
 - **Tên tạm của phương pháp:** State-level Self-Consistency (SLSC). Tên tạm, chưa kiểm trùng.

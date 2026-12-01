@@ -1,0 +1,10 @@
+{
+  "model": "Qwen/Qwen3-8B",
+  "source_pairs": "audit/trace_source_20261117/data/{self,human}/train.jsonl",
+  "n_scanned": 229,
+  "kept": 194,
+  "dropped_total": 35,
+  "self_train_sha256": "4b1cb55253fe0dc77d14ea67bcc70836016de31775a640209e1eed592b0394a9",
+  "human_train_sha256": "0dfff4f290c07e004f926cd8fc6443d82d9c6e3ee9ec6b9032d8870bc628cb10",
+  "problems": []
+}

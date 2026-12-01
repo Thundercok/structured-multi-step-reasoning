@@ -1,6 +1,6 @@
 # Prior Art Verification Note (SLSC — 2026-12-02)
 
-First-pass citation and positioning check for the 4 core references in [`docs/superpowers/specs/2026-12-01-state-level-self-consistency-design.md`](superpowers/specs/2026-12-01-state-level-self-consistency-design.md). All 4 entries below were verified via web search against primary arXiv / ACL Anthology records on 2026-12-02 (full-text reading still required for Deliverable 1 complete literature review).
+First-pass citation and positioning check for the 4 core references in [`specs/2026-12-01-state-level-self-consistency-design.md`](specs/2026-12-01-state-level-self-consistency-design.md). All 4 entries below were verified via web search against primary arXiv / ACL Anthology records on 2026-12-02 (full-text reading still required for Deliverable 1 complete literature review).
 
 | Reference | Verified Title & Venue / ID | Core Mechanism | Verified Delta vs. SLSC |
 |---|---|---|---|
