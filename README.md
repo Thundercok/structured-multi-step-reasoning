@@ -16,7 +16,9 @@
 > - **H5 (`Llama-3.1-Tulu-3-8B` `fp16`, 500 câu GSM-Plus):** kết quả hỗn hợp (`1/2` seed: Seed 0 `+9,9 pp`, `p = 0,0213`; Seed 1 `−2,7 pp`, `p = 0,5078`).
 > - **H6 (`Qwen/Qwen3-8B` `fp16`, 194 cặp sạch `Calc:`, 319 câu GSM-Plus mới):** `not_distinguishable` (Seed 0 `−3,3 pp`, `p = 0,5078`; Seed 1 `−1,3 pp`, `p = 1,000`). Nguồn: [`audit/qwen3_strict_ablation_20261201/run_qwen3_h6/results.json`](audit/qwen3_strict_ablation_20261201/run_qwen3_h6/results.json).
 > - **H7 (`Qwen/Qwen3-8B` `fp16`, đúng 229 cặp gốc, cùng 319 câu):** `not_distinguishable` (Seed 0 `+6,5 pp`, `p = 0,1094`; Seed 1 `−2,6 pp`, `p = 0,6875`). Nguồn: [`audit/qwen3_fp16_229_control_20261201/run_qwen3_h7/results.json`](audit/qwen3_fp16_229_control_20261201/run_qwen3_h7/results.json).
-> - **Kết luận điều kiện biên:** Hiệu ứng `self > human` mạnh ở H3/H4 phụ thuộc vào cấu hình **`4-bit` MLX** và không tái lập ổn định ở **`fp16` PyTorch**. Dự án tiếp nối (State-Centric Computational Reasoning / SLSC) đã được tách sang repo [`Thundercok/state-centric-reasoning`](https://github.com/Thundercok/state-centric-reasoning).
+> - **Kết luận điều kiện biên:** Hiệu ứng `self > human` mạnh ở H3/H4 phụ thuộc vào cấu hình **`4-bit` MLX** và không tái lập ổn định ở **`fp16` PyTorch**.
+>
+> **Chặng tiếp theo trong cùng repo ([`slsc/`](slsc/)):** Thiết kế mô hình có năng lực **State-Centric Reasoning (`SLSC` / `SCCR`)** theo 2 pha — Pha 1: kiểm chứng giao thức trạng thái & bỏ phiếu từng sự kiện (Cổng 7.1 trên FANToM); Pha 2: dùng chính verifier tất định của SLSC để huấn luyện mô hình nhỏ (`4B–8B`).
 
 Đề tài nghiên cứu khoa học sinh viên (NCKH). Câu hỏi chính: **khi một mô hình ngôn ngữ viết ra các bước giải toán,
 đáp án cuối của nó có thật sự dựa vào các bước đó không?** Hay mô hình đã "biết" đáp án từ trước, và các bước chỉ
