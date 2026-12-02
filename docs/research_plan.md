@@ -1,6 +1,8 @@
 # Kế hoạch nghiên cứu và lộ trình Q1
 
-Cập nhật: 2026-11-23. **Đích nộp song song đã chốt:** **NCKH** + **EACL 2027 Student Research Workshop (SRW)** (hạn nộp trực tiếp: **2026-12-15**, chuẩn ACL ẩn danh ARR: Short Paper 4 trang hoặc Long Paper 8 trang; thí nghiệm chính đang chạy là `audit/trace_dose_20261120/`).
+Cập nhật: 2026-12-02. **Đã nộp một bản thảo tạp chí riêng tới Knowledge-Based Systems**: *Trace-Source Mismatch Drives Dose-Dependent Erosion of Step Dependence Under Reasoning SFT*, mã `KNOSYS-D-26-29995`. Editorial Manager xác nhận tiếp nhận và phân công `NSE INGEST` xử lý; chưa có quyết định desk screening hoặc phản biện. Nhật ký hồ sơ: [`submissions/KNOSYS-D-26-29995.md`](submissions/KNOSYS-D-26-29995.md).
+
+**EACL 2027 SRW là một hồ sơ hội nghị riêng**, không đồng nhất với bản thảo Knowledge-Based Systems. Bản EACL đã đóng băng ngày 2026-12-01; hạn nộp OpenReview ghi trong kế hoạch là 2026-12-15 AoE.
 Cập nhật: 2026-11-08. **Ghi chú tình trạng hướng dẫn: Giảng viên hướng dẫn không phản hồi / mất liên lạc (advisor ghosted).**
 Kế hoạch ban đầu là đề xuất gửi thầy duyệt; tuy nhiên do giảng viên hướng dẫn không còn phản hồi sau nhiều lần liên lạc, người làm nghiên cứu (sinh viên) chủ động tự chủ học thuật, trực tiếp quyết định lộ trình và bảo vệ đề tài độc lập. Mọi tiêu chuẩn liêm chính khoa học (tiền đăng ký ngưỡng, đóng băng tập test, kiểm tra định lượng khách quan) tiếp tục được duy trì nghiêm ngặt để tự chịu trách nhiệm khoa học. Đề cương ban đầu đã nộp vẫn ghi "không huấn luyện lại trọng số" ở mục 4 và lấy bộ điều phối làm đối tượng ở mục 3; sinh viên sẽ bảo vệ trực tiếp về sự chuyển hướng mô hình tự thân này trước Hội đồng.
 
@@ -382,7 +384,7 @@ thấy quy định hiện hành cho bài của sinh viên.
 | Thứ tự | Tạp chí | Thông tin đã thấy | Nhận xét |
 | --- | --- | --- | --- |
 | Mục tiêu chính | [Neural Networks](https://www.journalmetrics.org/journal/neural-networks) | Q1; IF 2025 khoảng 6,3, nguồn khác ghi cao hơn | Hợp với phần huấn luyện và cơ chế |
-| Mục tiêu chính | [Knowledge-Based Systems](https://www.journalmetrics.org/journal/knowledge-based-systems) | JCR Q1; IF 2025 khoảng 7,6; khoảng 5 tháng đến khi đăng; truy cập mở trả phí khoảng 3.130 USD, hybrid nên không bắt buộc | Hợp nếu nhấn vào độ tin cậy của hệ thống |
+| **Đã nộp 2026-12-02** | [Knowledge-Based Systems](https://www.sciencedirect.com/journal/knowledge-based-systems) | Manuscript `KNOSYS-D-26-29995`; Editorial Manager xác nhận tiếp nhận, giao `NSE INGEST` xử lý; chưa có quyết định biên tập | Đang chờ cập nhật từ tạp chí; không mô tả là đã qua desk screening hay đang phản biện |
 | Mục tiêu chính | [Information Processing & Management](https://academicjobs.com/academic-journals/information-processing--management/1032) | Khoảng 4 tháng đến khi nhận, CiteScore 11 | Cần xem phạm vi có hợp không |
 | Với cao | [TACL](https://transacl.org/index.php/tacl/about) | JCR Q1; miễn phí; review khoảng 8 tuần theo LetPub | Rào cao nhất, nhưng phản hồi nhanh và hợp cộng đồng nhất |
 | Dự phòng | [JIT](https://www.tandfonline.com/journals/tjit20/about-this-journal) | Tạp chí của TDTU; Scopus Q1, CiteScore 8,2 (2024); IF 2,1; khoảng 103 ngày đến quyết định sau phản biện; thông tin phí mâu thuẫn | Phải hỏi xem trường có tính không, và phạm vi thiên về viễn thông |
@@ -399,7 +401,7 @@ như tạp chí, nên chỉ chọn nếu trường chấp nhận.
 | Tháng 1 | Đo trên dev-khó; chốt ngưỡng và giao thức, ghi trước khi chạy | Qua cổng 4 |
 | Tháng 2 | Chạy tập niêm phong. **Đăng preprint nếu thầy đồng ý**, vì lĩnh vực đổi nhanh | Có bảng kết quả, có preprint |
 | Tháng 3, 4 | Phân tích lỗi; viết bản thảo; gói mã và dữ liệu để tái lập | Bản thảo đủ để thầy đọc |
-| Tháng 5 | Nộp báo cáo; gửi tạp chí | Đã gửi bài |
+| 2026-12-02 | Đã nộp bản thảo *Trace-Source Mismatch...* tới Knowledge-Based Systems (`KNOSYS-D-26-29995`) | Đã có email xác nhận tiếp nhận và phân công xử lý; chờ quyết định biên tập |
 
 Q1 thường mất nhiều tháng, nên mục tiêu thực tế cho tháng 5 là **đã gửi bài**, không phải đã được nhận.
 
