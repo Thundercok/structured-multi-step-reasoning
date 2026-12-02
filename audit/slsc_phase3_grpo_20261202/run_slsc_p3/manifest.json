@@ -1,0 +1,10 @@
+{
+  "fantom_v1_sha256": "6a898e95df9fa48608232e45a8eb8f531e4d633aaf1a023a2b910991a6bc7c6e",
+  "n_train_items": 441,
+  "n_train_conv_ids": 130,
+  "train_sha256": "9668c94f7d17a4d5d5b6ec0b343b720768494e858b7c23a3e27482ef548902f6",
+  "n_sealed_test": 123,
+  "test_sha256": "1f146cc465165fc35e61a8a63f95135460a6e98e6cfe31b15269f8d90adaeb4b",
+  "overlap_conv_ids": 0,
+  "reused_phase2_base_eval": true
+}
