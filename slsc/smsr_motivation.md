@@ -25,3 +25,7 @@ Distilled from the frozen EACL 2027 SRW study (`Thundercok/structured-multi-step
    - **Preregistration before running** (`docs/*_prereg.md` committed before execution) — directly applied to SLSC Gate 7.1.
    - **Sealed test sets & raw audit trails** (`audit/*/RESULTS.md` + reproducible scripts).
    - **Honest reporting of null/negative replications** (same discipline as H6/H7 and `phase1_swe_harness/docs/WHAT_WORKS.md`).
+4. **Compact-agent lessons carried over from the Gemma 4 Developer Agent competition (2026-11–12):**
+   - **Shorter, bounded thinking wins (`think=1024` > `4096`):** longer unconstrained token reasoning does not reliably improve accuracy.
+   - **Multi-attempt + selection (`v40_best_of_2`: `1/24` vs `v36`: `0/24`):** generating diverse candidates and selecting beats a single greedy trajectory — directly motivating multi-parse SLSC.
+   - **Minimal structure beats brittle prompt layering (`v14`: `0.06` vs `v18d`/`v25`/`v36`: `0.03`):** keep the harness interface minimal and deterministic rather than stacking complex prompt stages.

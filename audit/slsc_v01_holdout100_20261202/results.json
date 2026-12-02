@@ -1,0 +1,95 @@
+{
+  "n_conversations": 100,
+  "k_samples": 5,
+  "parse_nonempty_rate": 0.95,
+  "All_accuracy": {
+    "single_greedy": {
+      "correct": 42,
+      "total": 100,
+      "rate": 0.42
+    },
+    "whole_structure_vote": {
+      "correct": 45,
+      "total": 100,
+      "rate": 0.45
+    },
+    "slsc_v0": {
+      "correct": 42,
+      "total": 100,
+      "rate": 0.42
+    },
+    "slsc_v01": {
+      "correct": 42,
+      "total": 100,
+      "rate": 0.42
+    }
+  },
+  "binary_accuracy": {
+    "single_greedy": {
+      "correct": 536,
+      "total": 700,
+      "rate": 0.7657
+    },
+    "whole_structure_vote": {
+      "correct": 550,
+      "total": 700,
+      "rate": 0.7857
+    },
+    "slsc_v0": {
+      "correct": 554,
+      "total": 700,
+      "rate": 0.7914
+    },
+    "slsc_v01": {
+      "correct": 534,
+      "total": 700,
+      "rate": 0.7629
+    }
+  },
+  "mcnemar_All": {
+    "slsc_v01_vs_single_greedy": {
+      "only_a": 6,
+      "only_b": 6,
+      "p": 1.0
+    },
+    "slsc_v01_vs_whole_structure": {
+      "only_a": 0,
+      "only_b": 3,
+      "p": 0.25
+    },
+    "slsc_v0_vs_single_greedy": {
+      "only_a": 5,
+      "only_b": 5,
+      "p": 1.0
+    },
+    "slsc_v0_vs_whole_structure": {
+      "only_a": 1,
+      "only_b": 4,
+      "p": 0.375
+    }
+  },
+  "calibration_v0": {
+    "all_verified_n": 59,
+    "all_verified_err": 0.5085,
+    "all_low_n": 41,
+    "all_low_err": 0.6829,
+    "all_err_gap": 0.1744,
+    "bin_verified_n": 516,
+    "bin_verified_err": 0.155,
+    "bin_low_n": 184,
+    "bin_low_err": 0.3587,
+    "bin_err_gap": 0.2037
+  },
+  "calibration_v01": {
+    "all_verified_n": 79,
+    "all_verified_err": 0.5443,
+    "all_low_n": 21,
+    "all_low_err": 0.7143,
+    "all_err_gap": 0.17,
+    "bin_verified_n": 580,
+    "bin_verified_err": 0.169,
+    "bin_low_n": 120,
+    "bin_low_err": 0.5667,
+    "bin_err_gap": 0.3977
+  }
+}

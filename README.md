@@ -2,28 +2,21 @@
 
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/)
 [![MLX](https://img.shields.io/badge/optimized-Apple%20Silicon%20MLX-black.svg)](https://github.com/ml-explore/mlx)
-[![Status](https://img.shields.io/badge/status-active%20research-green.svg)](docs/research_plan.md)
-[![EACL 2027 SRW](https://img.shields.io/badge/EACL%202027%20SRW%20paper-complete-brightgreen.svg)](docs/paper/eacl2027_srw/main.pdf)
+[![Status](https://img.shields.io/badge/status-active%20research-green.svg)](slsc/brief.md)
+[![Manuscript](https://img.shields.io/badge/manuscript-H1--H4%20audited%20%2B%20H5--H7%20fp16-brightgreen.svg)](docs/paper/eacl2027_srw/main.pdf)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20adapters-trace--dose%20LoRA-yellow.svg)](https://huggingface.co/thundercockk/qwen3-8b-trace-dose-lora)
 
-> **Bài EACL 2027 SRW: đã xong (đóng băng 2026-12-01).** Bản cuối: [`docs/paper/eacl2027_srw/main.pdf`](docs/paper/eacl2027_srw/main.pdf),
-> tag `eacl2027-srw-final`. Mọi con số trong bài (367/367) đã được tính lại từ file thô và khớp:
-> [`audit/eacl_table_check_20261201/RESULTS.md`](audit/eacl_table_check_20261201/RESULTS.md), chạy lại bằng
-> `bash audit/eacl_table_check_20261201/run.sh`. Đây là bản thảo hội nghị riêng; lịch nộp OpenReview vẫn là
-> 2026-12-15 AoE.
+> **Chương 1 — Counterfactual Step-Dependence (H1–H7):**
+> - **Bài EACL 2027 SRW (đóng băng `2026-12-01`, tag `eacl2027-srw-final`):** [`docs/paper/eacl2027_srw/main.pdf`](docs/paper/eacl2027_srw/main.pdf) — 367/367 số liệu khớp file thô ([`audit/eacl_table_check_20261201/RESULTS.md`](audit/eacl_table_check_20261201/RESULTS.md), kiểm lại bằng `bash audit/eacl_table_check_20261201/run.sh`).
+> - **Bản thảo tạp chí Knowledge-Based Systems (đã nộp `2026-12-02`):** *Trace-Source Mismatch Drives Dose-Dependent Erosion of Step Dependence Under Reasoning SFT* (`KNOSYS-D-26-29995`; đã xác nhận tiếp nhận/phân công `NSE INGEST`, chưa qua desk screening). Nhật ký: [`docs/submissions/KNOSYS-D-26-29995.md`](docs/submissions/KNOSYS-D-26-29995.md).
+> - **Kiểm chứng mở rộng `fp16` (H5–H7, tag `v0.2-h7-fp16-complete`):**
+>   - **H5 (`Llama-3.1-Tulu-3-8B` `fp16`, 500 câu GSM-Plus):** hỗn hợp (`1/2` seed: `+9,9 pp`, `p = 0,0213`; `−2,7 pp`, `p = 0,5078`).
+>   - **H6 (`Qwen/Qwen3-8B` `fp16`, 194 cặp sạch) & H7 (`Qwen/Qwen3-8B` `fp16`, 229 cặp gốc, 319 câu mới):** cả hai `not_distinguishable` (`p ≥ 0,109`) → hiệu ứng H3/H4 nhạy với `4-bit` MLX vs `fp16`.
 >
-> **Bản thảo tạp chí Knowledge-Based Systems: đã nộp ngày 2026-12-02.** Tiêu đề: *Trace-Source Mismatch Drives
-> Dose-Dependent Erosion of Step Dependence Under Reasoning SFT*. Mã bản thảo: `KNOSYS-D-26-29995`.
-> Editorial Manager xác nhận đã nhận hồ sơ và phân công `NSE INGEST` xử lý. Đây mới là xác nhận tiếp nhận/phân công,
-> **không phải** quyết định qua desk screening hay xác nhận đã gửi phản biện. Nhật ký: [`docs/submissions/KNOSYS-D-26-29995.md`](docs/submissions/KNOSYS-D-26-29995.md).
->
-> **Kiểm chứng mở rộng `fp16` (H5–H7, sau bản đóng băng EACL):**
-> - **H5 (`Llama-3.1-Tulu-3-8B` `fp16`, 500 câu GSM-Plus):** kết quả hỗn hợp (`1/2` seed: Seed 0 `+9,9 pp`, `p = 0,0213`; Seed 1 `−2,7 pp`, `p = 0,5078`).
-> - **H6 (`Qwen/Qwen3-8B` `fp16`, 194 cặp sạch `Calc:`, 319 câu GSM-Plus mới):** `not_distinguishable` (Seed 0 `−3,3 pp`, `p = 0,5078`; Seed 1 `−1,3 pp`, `p = 1,000`). Nguồn: [`audit/qwen3_strict_ablation_20261201/run_qwen3_h6/results.json`](audit/qwen3_strict_ablation_20261201/run_qwen3_h6/results.json).
-> - **H7 (`Qwen/Qwen3-8B` `fp16`, đúng 229 cặp gốc, cùng 319 câu):** `not_distinguishable` (Seed 0 `+6,5 pp`, `p = 0,1094`; Seed 1 `−2,6 pp`, `p = 0,6875`). Nguồn: [`audit/qwen3_fp16_229_control_20261201/run_qwen3_h7/results.json`](audit/qwen3_fp16_229_control_20261201/run_qwen3_h7/results.json).
-> - **Kết luận điều kiện biên:** Hiệu ứng `self > human` mạnh ở H3/H4 phụ thuộc vào cấu hình **`4-bit` MLX** và không tái lập ổn định ở **`fp16` PyTorch**.
->
-> **Chặng tiếp theo trong cùng repo ([`slsc/`](slsc/)):** Thiết kế mô hình có năng lực **State-Centric Reasoning (`SLSC` / `SCCR`)** theo 2 pha — Pha 1: kiểm chứng giao thức trạng thái & bỏ phiếu từng sự kiện (Cổng 7.1 trên FANToM); Pha 2: dùng chính verifier tất định của SLSC để huấn luyện mô hình nhỏ (`4B–8B`).
+> **Chương 2 & 3 — Thiết kế mô hình có năng lực State-Centric Reasoning ([`slsc/`](slsc/), xem [`slsc/ROADMAP.md`](slsc/ROADMAP.md)):**
+> - **Pha 1 (xong — `N = 30` dev + `N = 100` holdout FANToM):** [`slsc/runtime.py`](slsc/runtime.py), [`slsc/formal_spec_v01.md`](slsc/formal_spec_v01.md). Gộp sự kiện bằng tay (`42%`) không thắng `whole_structure_vote` (`45%`), nhưng **nhãn nhận thức từ đồng thuận** tách lỗi rất mạnh (`+39,8 pp` trên 700 câu `binary`).
+> - **Pha 2 (xong — `SLSC-STaR` trên `123` hội thoại niêm phong):** SFT dương tính 72 câu đạt `43,1%–46,3%` `All` ở `k=1` vs `Base 41,5%` (`not_distinguishable`), tái lập mạnh hiệu chuẩn bất định (`+34,5`–`+35,0 pp`, `verified` đạt `88,5%` trên `binary`).
+> - **Pha 3 (tiếp theo — `SLSC-GRPO`):** Huấn luyện RL với tín hiệu thưởng dương & phạt âm trực tiếp từ bộ kiểm chứng tất định SLSC.
 
 Đề tài nghiên cứu khoa học sinh viên (NCKH). Câu hỏi chính: **khi một mô hình ngôn ngữ viết ra các bước giải toán,
 đáp án cuối của nó có thật sự dựa vào các bước đó không?** Hay mô hình đã "biết" đáp án từ trước, và các bước chỉ
