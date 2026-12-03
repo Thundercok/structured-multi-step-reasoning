@@ -26,8 +26,13 @@ Unified continuation of `Thundercok/structured-multi-step-reasoning` after H1–
   - **Pre-registered verdict:** `not_distinguishable` on `All`, while avoiding SFT's `binary` drop (`80.9%` vs SFT `77.2%–78.4%`) and achieving the strongest epistemic calibration (`+38.3 pp`).
   - **Key RL diagnostic (`train_meta.json`):** **`74%` (`89/120`, s0) and `65%` (`78/120`, s1)** of GRPO steps had **zero group variance (`std_r = 0`)** and were skipped → only `31–42` real gradient updates occurred! Length split (`median = 19` turns) shows `Base` collapses on long conversations (`53.7%` short → `33.9%` long).
 
-## Phase 3b — DAPO-Style Dynamic-Filtering GRPO (Next)
-- Fix the `65–74%` zero-variance collapse by **dynamic sampling / filtering** (only take gradient steps on non-zero-variance groups, `G = 6`, `temp = 0.9`, targeting `100` *actual* non-zero-variance updates rather than `120` raw steps) and evaluate on the same sealed `123`-conversation benchmark + `full_context` length stress-test.
+## Phase 3b — DAPO-Style Dynamic-Filtering GRPO (Done on Kaggle `2×T4`)
+- **Preregistration:** [`phase3b_dapo_prereg.md`](phase3b_dapo_prereg.md) (`concacmemay/slsc-phase3b-dapo-qwen3`, results in `audit/slsc_phase3b_dapo_20261203/run_slsc_p3b/results.json`).
+- **Setup:** Dynamic-filtering GRPO (`G = 6` in `3+3` micro-batches, `T = 1.0`, `TARGET_UPDATES = 80`, `MAX_ROLLOUTS = 240`, KL $\beta = 0.04$). Achieved **`69` (`s0`) and `80` (`s1`) actual non-zero-variance updates** (doubling Phase 3's `31–42` updates; `zero_var_rate` reduced to `63.8%` / `57.1%`).
+- **Sealed test results (`123` unseen conversations, `1,028` binary questions):**
+  - `SLSC-DAPO s0`: `k=1` `All = 47.2%` (`58/123`, `+5.7 pp` vs `Base k=1`, `21–14`, `p = 0.311`), `k=5` `All = 48.8%` (`60/123`), `k=5` `binary = 82.1%`, calibration gap **`+30.3 pp`** (`11.9%` vs `42.2%`), long convs (`>19` turns) **`41.1%`** (vs `Base 33.9%`).
+  - `SLSC-DAPO s1`: `k=1` `All = 48.0%` (`59/123`, `+6.5 pp` vs `Base k=1`, `13–5`, `p = 0.096`), `k=5` `All = 48.8%` (`60/123`), `k=5` `binary = 83.3%`, calibration gap **`+38.7 pp`** (`12.1%` vs `50.8%`), long convs **`37.5%`**.
+  - **Pre-registered verdict:** `not_distinguishable` on per-seed McNemar at `N = 123` (power-limited for a `+6 pp` effect), while achieving the **highest `k=1` (`47.2–48.0%`), `k=5` (`48.8%`), and `binary` (`82.1–83.3%`) scores across all phases** — surpassing `Base k=5` (`44.7%`) at `k=1` (1/5 inference compute) on both seeds.
 
 ## Phase 4 — Generalization & OOD Stress-Testing (Planned)
 - Evaluate on longer `full_context` FANToM conversations, multi-party belief updates (`BeliefQ`), and additional ToM benchmarks (`OpenToM`, `Hi-ToM`, `BigToM`) plus Nickel et al. perturbations.
