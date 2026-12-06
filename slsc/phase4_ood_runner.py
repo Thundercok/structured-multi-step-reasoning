@@ -633,13 +633,18 @@ def main() -> None:
     p.add_argument("--batch-size", type=int, default=16)
     args = p.parse_args()
 
+    import sys
     import torch
+    sys.modules["torchao"] = None  # block incompatible Kaggle torchao 0.10.0 before peft imports it
     from peft import PeftModel
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     try:
+        import peft.import_utils as peft_iu  # type: ignore
         import peft.tuners.lora.torchao as pt_ao  # type: ignore
 
+        peft_iu.is_torchao_available = lambda *a, **kw: False
+        pt_ao.is_torchao_available = lambda *a, **kw: False
         pt_ao.dispatch_torchao = lambda *a, **kw: None
     except Exception:
         pass
