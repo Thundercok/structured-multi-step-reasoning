@@ -637,6 +637,13 @@ def main() -> None:
     from peft import PeftModel
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
+    try:
+        import peft.tuners.lora.torchao as pt_ao  # type: ignore
+
+        pt_ao.dispatch_torchao = lambda *a, **kw: None
+    except Exception:
+        pass
+
     use_tpu = args.backend == "tpu" or (args.backend == "auto" and os.environ.get("PJRT_DEVICE") == "TPU")
 
     items = sample_opentom_binary(args.opentom, seed=42)[: args.limit]

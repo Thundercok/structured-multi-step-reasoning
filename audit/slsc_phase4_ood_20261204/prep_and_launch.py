@@ -21,7 +21,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 AUDIT_DIR = Path(__file__).resolve().parent
 KERNEL_TITLE = "slsc phase4 ood opentom"
 KERNEL_SLUG = "slsc-phase4-ood-opentom"
-ACC = "TpuV5E8"
+ACC = "NvidiaTeslaT4"
 
 
 def _get_api():
@@ -57,7 +57,7 @@ def _make_notebook(dst: Path) -> None:
                     "import base64, io, os, subprocess, sys, urllib.request, zipfile\n",
                     "from pathlib import Path\n",
                     "\n",
-                    "os.environ['PJRT_DEVICE'] = 'TPU'\n",
+                    "os.environ.pop('PJRT_DEVICE', None)\n",
                     "sys.modules.setdefault('torchaudio', None)\n",
                     "\n",
                     "# Ensure transformers supports Qwen3 + install accelerate/peft without touching torch/torch_xla\n",
@@ -71,10 +71,9 @@ def _make_notebook(dst: Path) -> None:
                     "    except ImportError:\n",
                     "        subprocess.check_call([sys.executable, '-m', 'pip', 'install', '-q', '--no-deps', pkg])\n",
                     "\n",
-                    "import torch, transformers, peft, torch_xla, torch_xla.runtime as xr\n",
-                    "print('torch', torch.__version__, '| torch_xla', torch_xla.__version__,\n",
+                    "import torch, transformers, peft\n",
+                    "print('torch', torch.__version__, '| cuda', torch.cuda.is_available(), '| n_gpu', torch.cuda.device_count(),\n",
                     "      '| transformers', transformers.__version__, '| peft', peft.__version__, flush=True)\n",
-                    "print('TPU devices:', xr.global_runtime_device_count(), flush=True)\n",
                     "\n",
                     "WORK = Path('/kaggle/working/slsc_p4_workspace')\n",
                     "WORK.mkdir(parents=True, exist_ok=True)\n",
@@ -119,7 +118,7 @@ def _make_notebook(dst: Path) -> None:
                 "outputs": [],
                 "source": [
                     "OUT_DIR = WORK / 'run_slsc_p4'\n",
-                    "env = dict(os.environ, PYTHONPATH=str(WORK), PJRT_DEVICE='TPU', HF_HUB_OFFLINE='1')\n",
+                    "env = dict(os.environ, PYTHONPATH=str(WORK), HF_HUB_OFFLINE='1')\n",
                     "try:\n",
                     "    subprocess.run([\n",
                     "        sys.executable, '-u', '-m', 'slsc.phase4_ood_runner',\n",
@@ -127,7 +126,7 @@ def _make_notebook(dst: Path) -> None:
                     "        '--adapters-root', str(ADAPTERS_ROOT),\n",
                     "        '--out-dir', str(OUT_DIR),\n",
                     "        '--model', str(MODEL_DIR),\n",
-                    "        '--backend', 'tpu',\n",
+                    "        '--backend', 'gpu',\n",
                     "        '--batch-size', '16',\n",
                     "        '--limit', '500',\n",
                     "    ], env=env, check=True)\n",
@@ -167,8 +166,8 @@ def cmd_push() -> None:
             "language": "python",
             "kernel_type": "notebook",
             "is_private": True,
-            "enable_gpu": False,
-            "enable_tpu": True,
+            "enable_gpu": True,
+            "enable_tpu": False,
             "enable_internet": True,
             "machine_shape": ACC,
             "dataset_sources": [],
