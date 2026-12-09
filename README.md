@@ -6,6 +6,14 @@
 [![Manuscript](https://img.shields.io/badge/manuscript-H1--H4%20audited%20%2B%20H5--H7%20fp16-brightgreen.svg)](docs/paper/eacl2027_srw/main.pdf)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20adapters-trace--dose%20LoRA-yellow.svg)](https://huggingface.co/thundercockk/qwen3-8b-trace-dose-lora)
 
+> **Repository status**
+>
+> This repository contains two related but distinct research tracks:
+> - **Counterfactual step-dependence (H1–H7):** the EACL 2027 SRW manuscript was frozen on 2026-12-01; the Knowledge-Based Systems manuscript was submitted on 2026-12-02. The fp16 extensions found mixed or non-distinguishable effects, so the earlier 4-bit findings should not be generalized across precision settings.
+> - **State-centric reasoning (SLSC):** phases 1 and 2 are complete. Phase 3 (SLSC-GRPO) is planned, not yet completed.
+>
+> The evidence is mixed by design, not hidden: positive findings, failed replications, precision sensitivity, and limits are reported below and in the linked audit records.
+
 > **Chương 1 — Counterfactual Step-Dependence (H1–H7):**
 > - **Bài EACL 2027 SRW (đóng băng `2026-12-01`, tag `eacl2027-srw-final`):** [`docs/paper/eacl2027_srw/main.pdf`](docs/paper/eacl2027_srw/main.pdf) — 367/367 số liệu khớp file thô ([`audit/eacl_table_check_20261201/RESULTS.md`](audit/eacl_table_check_20261201/RESULTS.md), kiểm lại bằng `bash audit/eacl_table_check_20261201/run.sh`).
 > - **Bản thảo tạp chí Knowledge-Based Systems (đã nộp `2026-12-02`):** *Trace-Source Mismatch Drives Dose-Dependent Erosion of Step Dependence Under Reasoning SFT* (`KNOSYS-D-26-29995`; đã xác nhận tiếp nhận/phân công `NSE INGEST`, chưa qua desk screening). Nhật ký: [`docs/submissions/KNOSYS-D-26-29995.md`](docs/submissions/KNOSYS-D-26-29995.md).
