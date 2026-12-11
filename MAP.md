@@ -11,7 +11,7 @@ Lập ngày 2026-12-01 (cập nhật 2026-12-02: bổ sung H5–H7 `fp16`). Mọ
 | --- | --- | --- | --- |
 | EACL 2027 SRW | 2026-12-15 (đóng băng `eacl2027-srw-final`) | `docs/paper/eacl2027_srw/main.tex` | Nguồn trace (self / human) quyết định mô hình có làm theo bước bị sửa không, theo liều (H3, H4 trên `Qwen3-8B-4bit` MLX) |
 | Kiểm chứng `fp16` (H5–H7) | Hoàn thành `2026-12-01` | `docs/llama31_trace_source_prereg.md`, `docs/qwen3_strict_ablation_prereg.md`, `docs/qwen3_fp16_229_control_prereg.md` | H5 (`Llama-3.1-8B` `fp16`): hỗn hợp `1/2` seed (`+9,9 pp`, `p=0,021`; `−2,7 pp`, `p=0,508`). H6 (`Qwen3-8B` `fp16`, 194 cặp sạch) & H7 (`Qwen3-8B` `fp16`, 229 cặp gốc): cả hai `not_distinguishable` (`p ≥ 0,109`) → hiệu ứng H3/H4 nhạy với `4-bit` MLX vs `fp16`. |
-| **SLSC / State-Centric Model** | Đang mở (`slsc/`) | `slsc/brief.md`, `slsc/specs/2026-12-01-state-level-self-consistency-design.md`, `slsc/smsr_motivation.md` | Pha 1: kiểm chứng State-Level Self-Consistency (bỏ phiếu sự kiện + replay tất định trên FANToM, Cổng 7.1). Pha 2: dùng verifier SLSC luyện mô hình nhỏ có năng lực state-centric reasoning. |
+| **SLSC / State-Centric Model** | Đã chuyển (2026-12-11) | repo `state-centric-reasoning` | Từ 2026-12-11, phần SLSC / state-centric reasoning đã chuyển sang repo `state-centric-reasoning`. Repo này đóng băng: H1–H7. |
 | NCKH | chưa rõ | `docs/paper/nckh_structured_reasoning.tex`, `docs/nckh_defense_guide.md` | Chương trình độc lập bắt lỗi lập luận tốt hơn chương trình dịch ("Circular Confirmation Trap") |
 
 **Trạng thái bài EACL: đã xong, đóng băng 2026-12-01** (tag `eacl2027-srw-final`; 367/367 số khớp file thô, xem

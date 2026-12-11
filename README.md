@@ -2,7 +2,7 @@
 
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/)
 [![MLX](https://img.shields.io/badge/optimized-Apple%20Silicon%20MLX-black.svg)](https://github.com/ml-explore/mlx)
-[![Status](https://img.shields.io/badge/status-active%20research-green.svg)](slsc/brief.md)
+[![Status](https://img.shields.io/badge/status-frozen-lightgrey.svg)](docs/research_plan.md)
 [![Manuscript](https://img.shields.io/badge/manuscript-H1--H4%20audited%20%2B%20H5--H7%20fp16-brightgreen.svg)](docs/paper/eacl2027_srw/main.pdf)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20adapters-trace--dose%20LoRA-yellow.svg)](https://huggingface.co/thundercockk/qwen3-8b-trace-dose-lora)
 
@@ -13,10 +13,7 @@
 >   - **H5 (`Llama-3.1-Tulu-3-8B` `fp16`, 500 câu GSM-Plus):** hỗn hợp (`1/2` seed: `+9,9 pp`, `p = 0,0213`; `−2,7 pp`, `p = 0,5078`).
 >   - **H6 (`Qwen/Qwen3-8B` `fp16`, 194 cặp sạch) & H7 (`Qwen/Qwen3-8B` `fp16`, 229 cặp gốc, 319 câu mới):** cả hai `not_distinguishable` (`p ≥ 0,109`) → hiệu ứng H3/H4 nhạy với `4-bit` MLX vs `fp16`.
 >
-> **Chương 2 & 3 — Thiết kế mô hình có năng lực State-Centric Reasoning ([`slsc/`](slsc/), xem [`slsc/ROADMAP.md`](slsc/ROADMAP.md)):**
-> - **Pha 1 (xong — `N = 30` dev + `N = 100` holdout FANToM):** [`slsc/runtime.py`](slsc/runtime.py), [`slsc/formal_spec_v01.md`](slsc/formal_spec_v01.md). Gộp sự kiện bằng tay (`42%`) không thắng `whole_structure_vote` (`45%`), nhưng **nhãn nhận thức từ đồng thuận** tách lỗi rất mạnh (`+39,8 pp` trên 700 câu `binary`).
-> - **Pha 2 (xong — `SLSC-STaR` trên `123` hội thoại niêm phong):** SFT dương tính 72 câu đạt `43,1%–46,3%` `All` ở `k=1` vs `Base 41,5%` (`not_distinguishable`), tái lập mạnh hiệu chuẩn bất định (`+34,5`–`+35,0 pp`, `verified` đạt `88,5%` trên `binary`).
-> - **Pha 3 (tiếp theo — `SLSC-GRPO`):** Huấn luyện RL với tín hiệu thưởng dương & phạt âm trực tiếp từ bộ kiểm chứng tất định SLSC.
+> Từ 2026-12-11, phần SLSC / state-centric reasoning đã chuyển sang repo `state-centric-reasoning`. Repo này đóng băng: H1–H7.
 
 Đề tài nghiên cứu khoa học sinh viên (NCKH). Câu hỏi chính: **khi một mô hình ngôn ngữ viết ra các bước giải toán,
 đáp án cuối của nó có thật sự dựa vào các bước đó không?** Hay mô hình đã "biết" đáp án từ trước, và các bước chỉ
