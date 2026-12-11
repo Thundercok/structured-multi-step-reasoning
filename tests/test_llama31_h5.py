@@ -5,6 +5,8 @@ import importlib.util
 import json
 from pathlib import Path
 
+import pytest
+
 MOD_PATH = Path(__file__).resolve().parents[1] / "audit" / "llama31_trace_source_20261127" / "hf_runner.py"
 spec = importlib.util.spec_from_file_location("hf_runner", MOD_PATH)
 mod = importlib.util.module_from_spec(spec)
@@ -119,7 +121,8 @@ def test_end_to_end_analyze_synthetic_run(tmp_path: Path):
 
 def test_tpu_static_greedy_and_padded_loss_match_exact_llama():
     import sys
-    import torch
+    torch = pytest.importorskip("torch", reason="PyTorch is required for the optional Llama model parity test")
+    pytest.importorskip("transformers", reason="Transformers is required for the optional Llama model parity test")
 
     sys.modules.setdefault("torchaudio", None)
     from transformers import LlamaConfig, LlamaForCausalLM
@@ -229,6 +232,9 @@ def test_isolated_bundle_has_no_missing_module_imports(tmp_path: Path):
     import subprocess
     import sys
     import zipfile
+    holdout = Path(__file__).resolve().parents[1] / "data" / "gsm_plus_v1" / "holdout_819.jsonl"
+    if not holdout.is_file():
+        pytest.skip("The GSM-Plus holdout is intentionally excluded from Git; provide it locally to run this bundle integration test")
     from audit.llama31_trace_source_20261127.make_kaggle_bundle import build_zip
 
     zpath = tmp_path / "bundle.zip"
