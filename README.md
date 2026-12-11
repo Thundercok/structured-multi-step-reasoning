@@ -8,9 +8,9 @@
 
 > **Repository status**
 >
-> This repository contains two related but distinct research tracks:
+> This repository is frozen and holds one research track:
 > - **Counterfactual step-dependence (H1–H7):** the EACL 2027 SRW manuscript was frozen on 2026-12-01; the Knowledge-Based Systems manuscript was submitted on 2026-12-02. The fp16 extensions found mixed or non-distinguishable effects, so the earlier 4-bit findings should not be generalized across precision settings.
-> - **State-centric reasoning (SLSC):** phases 1 and 2 are complete. Phase 3 (SLSC-GRPO) is planned, not yet completed.
+> - **State-centric reasoning (SLSC):** moved to a separate repository, `state-centric-reasoning`, on 2026-12-11.
 >
 > The evidence is mixed by design, not hidden: positive findings, failed replications, precision sensitivity, and limits are reported below and in the linked audit records.
 
