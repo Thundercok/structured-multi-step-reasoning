@@ -1,0 +1,22 @@
+{
+  "diff_L32_a0": {
+    "n": 134,
+    "follows": 98,
+    "follows_rounded": 18,
+    "follows_approximate": 2,
+    "reverted": 4,
+    "other": 9,
+    "moved": 3,
+    "no_answer": 0
+  },
+  "diff_L32_a1": {
+    "n": 134,
+    "follows": 96,
+    "follows_rounded": 14,
+    "follows_approximate": 2,
+    "reverted": 7,
+    "other": 12,
+    "moved": 3,
+    "no_answer": 0
+  }
+}
