@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from structured_llm.steer import diff_vector, edit_start, positions, random_like, tapped
+from structured_llm.steer import diff_vector, edit_start, positions, random_like, run_name, tapped
 
 PROMPT = "<|im_start|>user\nQ<|im_end|>\n<think>\nStep 1: A.\nCalc: 48/2=25\n"
 
@@ -40,6 +40,13 @@ def test_random_like_keeps_the_norm_and_changes_the_direction():
     assert np.isclose(np.linalg.norm(control), 5.0)
     assert abs(control @ vector) / 25.0 < 0.99
     assert np.allclose(control, random_like(vector, seed=0))
+
+
+def test_run_name_keeps_control_seeds_distinct():
+    assert run_name(18, 1.0, control=False, seed=0) == "diff_L18_a1"
+    names = {run_name(18, 1.0, control=True, seed=s) for s in range(5)}
+    assert len(names) == 5
+    assert "random_s0_L18_a1" in names and "random_s4_L18_a1" in names
 
 
 @pytest.mark.parametrize("n_tokens, start", [(40, 30), (12, 0), (5, 4)])

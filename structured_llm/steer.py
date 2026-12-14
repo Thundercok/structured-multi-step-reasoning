@@ -162,6 +162,13 @@ def extract(run_dir, cf, plain, layers, out, splits=None, data=None):
     print(json.dumps({"n_prompts": len(prompts), "layers": report}, indent=2))
 
 
+def run_name(layer, alpha, control=False, seed=0):
+    """Output filename stem and summary key; includes seed for random controls so seeds do not collide."""
+    if control:
+        return f"random_s{seed}_L{layer}_a{alpha:g}"
+    return f"diff_L{layer}_a{alpha:g}"
+
+
 def run(run_dir, adapter, vectors, layer, alphas, out, max_tokens, control=False, seed=0, splits=None, data=None):
     import mlx.core as mx
     from mlx_lm import load
@@ -177,7 +184,7 @@ def run(run_dir, adapter, vectors, layer, alphas, out, max_tokens, control=False
     summary_path = out / "summary.json"
     summary = json.loads(summary_path.read_text()) if summary_path.exists() else {}
     for alpha in alphas:
-        name = f"{'random' if control else 'diff'}_L{layer}_a{alpha:g}"
+        name = run_name(layer, alpha, control, seed)
         file = out / f"{name}.jsonl"
         records = read_jsonl(file)
         done = {record["id"] for record in records}
