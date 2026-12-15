@@ -15,7 +15,6 @@
 > The evidence is mixed by design, not hidden: positive findings, failed replications, precision sensitivity, and limits are reported below and in the linked audit records.
 
 > **Chương 1 — Counterfactual Step-Dependence (H1–H7):**
-> - **Bài EACL 2027 SRW (đóng băng `2026-12-01`, tag `eacl2027-srw-final`):** [`docs/paper/eacl2027_srw/main.pdf`](docs/paper/eacl2027_srw/main.pdf) — 367/367 số liệu khớp file thô ([`audit/eacl_table_check_20261201/RESULTS.md`](audit/eacl_table_check_20261201/RESULTS.md), kiểm lại bằng `bash audit/eacl_table_check_20261201/run.sh`).
 > - **Bản thảo tạp chí Knowledge-Based Systems (đã nộp `2026-12-02`):** *Trace-Source Mismatch Drives Dose-Dependent Erosion of Step Dependence Under Reasoning SFT* (`KNOSYS-D-26-29995`; đã xác nhận tiếp nhận/phân công `NSE INGEST`, chưa qua desk screening). Nhật ký: [`docs/submissions/KNOSYS-D-26-29995.md`](docs/submissions/KNOSYS-D-26-29995.md).
 > - **Kiểm chứng mở rộng `fp16` (H5–H7, tag `v0.2-h7-fp16-complete`):**
 >   - **H5 (`Llama-3.1-Tulu-3-8B` `fp16`, 500 câu GSM-Plus):** hỗn hợp (`1/2` seed: `+9,9 pp`, `p = 0,0213`; `−2,7 pp`, `p = 0,5078`).
