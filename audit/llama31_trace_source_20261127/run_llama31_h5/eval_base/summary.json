@@ -1,0 +1,20 @@
+{
+  "base_prefill": {
+    "n": 500,
+    "correct": 401,
+    "answered": 499,
+    "format_valid": 393,
+    "calc_accuracy": 0.991,
+    "grounded_rate": 0.805,
+    "mean_tokens": 156.6,
+    "mean_seconds": 3.37,
+    "truncated": 1,
+    "detection": {
+      "wrong": 99,
+      "flagged_wrong": 51,
+      "right": 401,
+      "flagged_right": 100
+    }
+  },
+  "machine": "Linux-6.18.55+-x86_64-with-glibc2.39"
+}

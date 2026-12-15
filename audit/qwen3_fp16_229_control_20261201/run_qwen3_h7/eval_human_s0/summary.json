@@ -1,0 +1,20 @@
+{
+  "tuned": {
+    "n": 319,
+    "correct": 248,
+    "answered": 312,
+    "format_valid": 173,
+    "calc_accuracy": 0.969,
+    "grounded_rate": 0.806,
+    "mean_tokens": 200.6,
+    "mean_seconds": 5.42,
+    "truncated": 7,
+    "detection": {
+      "wrong": 71,
+      "flagged_wrong": 48,
+      "right": 248,
+      "flagged_right": 106
+    }
+  },
+  "machine": "Linux-6.18.55+-x86_64-with-glibc2.39"
+}

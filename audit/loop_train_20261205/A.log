@@ -1,0 +1,23 @@
+Starting training..., iters: 800
+Calculating loss...:   0%|          | 0/10 [00:00<?, ?it/s]Calculating loss...:  10%|█         | 1/10 [00:01<00:09,  1.09s/it]Calculating loss...:  20%|██        | 2/10 [00:01<00:07,  1.04it/s]Calculating loss...:  30%|███       | 3/10 [00:02<00:06,  1.13it/s]Calculating loss...:  40%|████      | 4/10 [00:03<00:04,  1.25it/s]Calculating loss...:  50%|█████     | 5/10 [00:04<00:04,  1.12it/s]Calculating loss...:  60%|██████    | 6/10 [00:05<00:03,  1.00it/s]Calculating loss...:  70%|███████   | 7/10 [00:06<00:02,  1.02it/s]Calculating loss...:  80%|████████  | 8/10 [00:07<00:01,  1.03it/s]Calculating loss...:  90%|█████████ | 9/10 [00:08<00:00,  1.01it/s]Calculating loss...: 100%|██████████| 10/10 [00:09<00:00,  1.13it/s]Calculating loss...: 100%|██████████| 10/10 [00:09<00:00,  1.08it/s]
+Iter 1: Val loss 1.889, Val took 9.286s
+Iter 20: Train loss 1.035, Learning Rate 1.000e-04, It/sec 0.308, Tokens/sec 287.597, Trained Tokens 18647, Peak mem 3.348 GB
+Iter 40: Train loss 1.016, Learning Rate 1.000e-04, It/sec 0.096, Tokens/sec 82.597, Trained Tokens 35939, Peak mem 3.348 GB
+Iter 60: Train loss 0.995, Learning Rate 1.000e-04, It/sec 0.227, Tokens/sec 197.233, Trained Tokens 53309, Peak mem 3.549 GB
+Iter 80: Train loss 0.982, Learning Rate 1.000e-04, It/sec 0.158, Tokens/sec 132.580, Trained Tokens 70136, Peak mem 3.549 GB
+Iter 100: Train loss 0.962, Learning Rate 1.000e-04, It/sec 0.170, Tokens/sec 146.729, Trained Tokens 87418, Peak mem 3.549 GB
+Iter 120: Train loss 0.920, Learning Rate 1.000e-04, It/sec 0.140, Tokens/sec 124.535, Trained Tokens 105222, Peak mem 3.549 GB
+Iter 140: Train loss 0.951, Learning Rate 1.000e-04, It/sec 0.152, Tokens/sec 128.610, Trained Tokens 122142, Peak mem 3.549 GB
+Iter 160: Train loss 0.921, Learning Rate 1.000e-04, It/sec 0.184, Tokens/sec 154.734, Trained Tokens 138977, Peak mem 3.549 GB
+Iter 180: Train loss 0.875, Learning Rate 1.000e-04, It/sec 0.131, Tokens/sec 116.674, Trained Tokens 156765, Peak mem 3.549 GB
+Calculating loss...:   0%|          | 0/10 [00:00<?, ?it/s]Calculating loss...:  10%|█         | 1/10 [00:02<00:18,  2.10s/it]Calculating loss...:  20%|██        | 2/10 [00:03<00:14,  1.84s/it]Calculating loss...:  30%|███       | 3/10 [00:06<00:14,  2.11s/it]Calculating loss...:  40%|████      | 4/10 [00:09<00:14,  2.49s/it]Calculating loss...:  50%|█████     | 5/10 [00:12<00:13,  2.69s/it]Calculating loss...:  60%|██████    | 6/10 [00:14<00:10,  2.64s/it]Calculating loss...:  70%|███████   | 7/10 [00:17<00:08,  2.71s/it]Calculating loss...:  80%|████████  | 8/10 [00:21<00:06,  3.19s/it]Calculating loss...:  90%|█████████ | 9/10 [00:24<00:02,  2.91s/it]Calculating loss...: 100%|██████████| 10/10 [00:25<00:00,  2.56s/it]Calculating loss...: 100%|██████████| 10/10 [00:25<00:00,  2.60s/it]
+Iter 200: Val loss 0.942, Val took 26.028s
+Iter 200: Train loss 0.846, Learning Rate 1.000e-04, It/sec 0.117, Tokens/sec 105.799, Trained Tokens 174808, Peak mem 3.549 GB
+Iter 200: Saved adapter weights to /Users/thundercock2/Documents/Github/structured-multi-step-reasoning/audit/loop_train_20261205/adapter_A.safetensors and /Users/thundercock2/Documents/Github/structured-multi-step-reasoning/audit/loop_train_20261205/0000200_adapters.safetensors.
+Iter 220: Train loss 0.918, Learning Rate 1.000e-04, It/sec 0.140, Tokens/sec 126.373, Trained Tokens 192878, Peak mem 3.549 GB
+Iter 240: Train loss 0.880, Learning Rate 1.000e-04, It/sec 0.246, Tokens/sec 215.114, Trained Tokens 210357, Peak mem 3.549 GB
+Iter 260: Train loss 0.837, Learning Rate 1.000e-04, It/sec 0.355, Tokens/sec 313.803, Trained Tokens 228025, Peak mem 3.549 GB
+[WARNING] Some sequences are longer than 512 tokens. The longest sentence 516 will be truncated to 512. Consider pre-splitting your data to save memory.
+Iter 280: Train loss 0.849, Learning Rate 1.000e-04, It/sec 0.339, Tokens/sec 307.154, Trained Tokens 246147, Peak mem 3.549 GB
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

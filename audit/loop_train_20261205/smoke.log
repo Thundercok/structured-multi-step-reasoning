@@ -1,0 +1,48 @@
+Traceback (most recent call last):
+  File "/Users/thundercock2/Documents/Github/structured-multi-step-reasoning/audit/loop_train_20261205/run.py", line 12, in <module>
+    model, tok = load(M); model.freeze()
+                 ^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/mlx_lm/utils.py", line 489, in load
+    model_path = _download(path_or_hf_repo, revision=revision)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/mlx_lm/utils.py", line 249, in _download
+    snapshot_download(
+  File "/Users/thundercock2/Documents/Github/structured-multi-step-reasoning/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/thundercock2/Documents/Github/structured-multi-step-reasoning/.venv/lib/python3.12/site-packages/huggingface_hub/_snapshot_download.py", line 268, in snapshot_download
+    repo_info = api.repo_info(repo_id=repo_id, repo_type=repo_type, revision=revision)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/thundercock2/Documents/Github/structured-multi-step-reasoning/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/thundercock2/Documents/Github/structured-multi-step-reasoning/.venv/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 3648, in repo_info
+    return method(
+           ^^^^^^^
+  File "/Users/thundercock2/Documents/Github/structured-multi-step-reasoning/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/thundercock2/Documents/Github/structured-multi-step-reasoning/.venv/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 3327, in model_info
+    r = get_session().get(path, headers=headers, timeout=timeout, params=params)
+        ^^^^^^^^^^^^^
+  File "/Users/thundercock2/Documents/Github/structured-multi-step-reasoning/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 379, in get_session
+    _GLOBAL_CLIENT = _GLOBAL_CLIENT_FACTORY()
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/thundercock2/Documents/Github/structured-multi-step-reasoning/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 308, in default_client_factory
+    return httpx.Client(
+           ^^^^^^^^^^^^^
+  File "/Users/thundercock2/Documents/Github/structured-multi-step-reasoning/.venv/lib/python3.12/site-packages/httpx/_client.py", line 688, in __init__
+    self._transport = self._init_transport(
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/thundercock2/Documents/Github/structured-multi-step-reasoning/.venv/lib/python3.12/site-packages/httpx/_client.py", line 731, in _init_transport
+    return HTTPTransport(
+           ^^^^^^^^^^^^^^
+  File "/Users/thundercock2/Documents/Github/structured-multi-step-reasoning/.venv/lib/python3.12/site-packages/httpx/_transports/default.py", line 153, in __init__
+    ssl_context = create_ssl_context(verify=verify, cert=cert, trust_env=trust_env)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/thundercock2/Documents/Github/structured-multi-step-reasoning/.venv/lib/python3.12/site-packages/httpx/_config.py", line 35, in create_ssl_context
+    ctx = ssl.create_default_context(cafile=os.environ["SSL_CERT_FILE"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/ssl.py", line 707, in create_default_context
+    context.load_verify_locations(cafile, capath, cadata)
+FileNotFoundError: [Errno 2] No such file or directory
