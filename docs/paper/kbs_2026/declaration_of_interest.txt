@@ -1,0 +1,7 @@
+Declaration of Competing Interest
+
+The author declares that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+Manuscript title: Trace-Source Mismatch Drives Dose-Dependent Erosion of Step Dependence Under Reasoning SFT
+Author: Huynh Nhat Huy
+Affiliation: Ton Duc Thang University, Ho Chi Minh City, Vietnam

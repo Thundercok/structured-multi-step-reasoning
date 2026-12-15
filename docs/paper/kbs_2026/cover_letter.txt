@@ -1,0 +1,14 @@
+Dear Editor-in-Chief and Editorial Board of Knowledge-Based Systems,
+
+Please consider our manuscript titled "Trace-Source Mismatch Drives Dose-Dependent Erosion of Step Dependence Under Reasoning SFT" for publication in Knowledge-Based Systems.
+
+Explicit multi-step reasoning traces are widely used as auditable intermediate representations in modern knowledge-intensive LLM systems, yet ordinary supervised fine-tuning (SFT) frequently degrades whether final answers causally depend on those intermediate steps. Through five pre-registered, deterministic intermediate-value intervention studies (H1--H5) on GSM8K and GSM-Plus, we show on Qwen3-8B that: (1) counterfactual trace augmentation fails to generalize under numerical substitution while plain SFT's faithfulness drop replicates; (2) trace-source mismatch (off-policy human traces vs. self-generated traces on identical questions) drives a dose-dependent erosion across 10 nested mixing adapters (p = 0.0010); and (3) a deterministic continuation audit reveals that 80% of this degradation arises from downstream trajectory derailment after causally consuming the edited value (p = 0.0014), rather than step bypass (p = 0.335). We further report an honest, pre-registered fp16 cross-family replication on allenai/Llama-3.1-Tulu-3-8B (239 Calc-clean pairs) that reproduces the accuracy penalty (-10.8 pp) while showing mixed B1 step-following (1/2 seeds), clearly scoping our conclusions.
+
+We confirm that this manuscript is original, has not been published elsewhere, and is not under consideration by any other journal. All code, pre-registration protocols, and raw evaluation logs are openly available for full reproducibility. The author has no competing financial or personal interests to declare.
+
+Thank you for your time and consideration.
+
+Sincerely,
+Huynh Nhat Huy
+Ton Duc Thang University
+Ho Chi Minh City, Vietnam

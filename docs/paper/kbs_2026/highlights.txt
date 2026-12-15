@@ -1,0 +1,5 @@
+- Counterfactual SFT fails to generalize on GSM-Plus; plain SFT erodes step dependence.
+- Self-generated traces beat human traces on Qwen3-8B across seeds (+8.6--14.3 pp).
+- Nested 0--100% human mixes cause dose-dependent erosion (b = -0.649, p = 0.0010).
+- Continuation audit shows 80% of drops stem from downstream derailment, not bypass.
+- An fp16 Llama-3.1-Tulu-3-8B check cuts accuracy (-10.8 pp) with mixed 1/2-seed B1.
